@@ -1,9 +1,8 @@
 package royalstudy.model;
 
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
 
 /** Tests de Difficulty. */
 class DifficultyTest {
@@ -12,5 +11,28 @@ class DifficultyTest {
     void easyUpperBoundary() {
         assertTrue(Difficulty.EASY.accepts(2));
         assertFalse(Difficulty.EASY.accepts(3));
+    }
+
+    // accepts: límite inferior de EASY (0 fuera, 1 dentro).
+    @Test
+    void easyLowerBoundary() {
+        assertFalse(Difficulty.EASY.accepts(0));
+        assertTrue(Difficulty.EASY.accepts(1));
+    }
+
+    // accepts: MEDIUM solo admite 3; límites 2, 3 y 4.
+    @Test
+    void mediumBoundaries() {
+        assertFalse(Difficulty.MEDIUM.accepts(2));
+        assertTrue(Difficulty.MEDIUM.accepts(3));
+        assertFalse(Difficulty.MEDIUM.accepts(4));
+    }
+
+    // accepts: HARD empieza en 4 y no tiene máximo.
+    @Test
+    void hardBoundaries() {
+        assertFalse(Difficulty.HARD.accepts(3));
+        assertTrue(Difficulty.HARD.accepts(4));
+        assertTrue(Difficulty.HARD.accepts(Integer.MAX_VALUE));
     }
 }
