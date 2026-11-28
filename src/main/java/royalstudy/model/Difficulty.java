@@ -2,10 +2,22 @@ package royalstudy.model;
 
 /** Dificultad según el mínimo de movimientos necesarios para resolver el reto. */
 public enum Difficulty {
-    EASY;
+    EASY("Fácil", 1, 2),
+    MEDIUM("Medio", 3, 3),
+    HARD("Difícil", 4, Integer.MAX_VALUE);
 
-    /** Indica si ese número de movimientos entra en la dificultad. */
+    private final String label;
+    private final int minMoves;
+    private final int maxMoves;
+
+    Difficulty(String label, int minMoves, int maxMoves) {
+        this.label = label;
+        this.minMoves = minMoves;
+        this.maxMoves = maxMoves;
+    }
+
+    /** Indica si ese número de movimientos entra en el rango (extremos incluidos). */
     public boolean accepts(int moves) {
-        return moves <= 2;
+        return moves >= minMoves && moves <= maxMoves;
     }
 }
