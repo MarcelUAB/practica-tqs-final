@@ -26,8 +26,11 @@ public enum Difficulty {
         return moves >= minMoves && moves <= maxMoves;
     }
 
-    /** Distancia hasta el rango. */
+    /** 0 si el número de movimientos entra en el rango; si no, lo lejos que queda. */
     public int distance(int moves) {
-        return Math.max(0, minMoves - moves);
+        if (moves < minMoves) {
+            return minMoves - moves;
+        }
+        return Math.max(0, moves - maxMoves);
     }
 }
