@@ -12,4 +12,28 @@ class PieceTypeTest {
         assertEquals('K', PieceType.KING.symbol());
         assertEquals('Q', PieceType.QUEEN.symbol());
     }
+
+    // Partición: resto de piezas válidas (el caballo usa N, no K).
+    @Test
+    void rookBishopAndKnightHaveTheirSymbol() {
+        assertEquals('R', PieceType.ROOK.symbol());
+        assertEquals('B', PieceType.BISHOP.symbol());
+        assertEquals('N', PieceType.KNIGHT.symbol());
+    }
+
+    // Caja negra: nombre visible de cada pieza.
+    @Test
+    void everyPieceHasItsDisplayName() {
+        assertEquals("Rey", PieceType.KING.displayName());
+        assertEquals("Dama", PieceType.QUEEN.displayName());
+        assertEquals("Torre", PieceType.ROOK.displayName());
+        assertEquals("Alfil", PieceType.BISHOP.displayName());
+        assertEquals("Caballo", PieceType.KNIGHT.displayName());
+    }
+
+    // Valor límite: el juego tiene exactamente cinco tipos de pieza.
+    @Test
+    void thereAreExactlyFivePieceTypes() {
+        assertEquals(5, PieceType.values().length);
+    }
 }
