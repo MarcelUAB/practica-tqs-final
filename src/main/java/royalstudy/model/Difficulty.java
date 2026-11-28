@@ -37,8 +37,11 @@ public enum Difficulty {
         return Math.max(0, moves - maxMoves);
     }
 
-    /** Interpreta el nombre o alias de una dificultad, sin distinguir mayúsculas. */
+    /** Interpreta el nombre o alias de una dificultad, sin distinguir mayúsculas; null da vacío. */
     public static Optional<Difficulty> parse(String text) {
+        if (text == null) {
+            return Optional.empty();
+        }
         return switch (text.toLowerCase(Locale.ROOT)) {
             case "easy", "facil", "fácil", "f", "e" -> Optional.of(EASY);
             case "medium", "medio", "m" -> Optional.of(MEDIUM);
