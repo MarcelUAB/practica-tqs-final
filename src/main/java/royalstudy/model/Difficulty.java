@@ -25,4 +25,9 @@ public enum Difficulty {
     public boolean accepts(int moves) {
         return moves >= minMoves && moves <= maxMoves;
     }
+
+    /** Distancia hasta el rango. */
+    public int distance(int moves) {
+        return Math.max(0, minMoves - moves);
+    }
 }
