@@ -71,4 +71,25 @@ class DifficultyTest {
         assertEquals(Optional.of(Difficulty.HARD), Difficulty.parse("dificil"));
         assertEquals(Optional.empty(), Difficulty.parse("imposible"));
     }
+
+    // parse: todos los alias (caja blanca: cada etiqueta del switch).
+    @Test
+    void parseAliases() {
+        for (String text : new String[] {"easy", "fácil", "f", "e"}) {
+            assertEquals(Optional.of(Difficulty.EASY), Difficulty.parse(text), text);
+        }
+        for (String text : new String[] {"medium", "m"}) {
+            assertEquals(Optional.of(Difficulty.MEDIUM), Difficulty.parse(text), text);
+        }
+        for (String text : new String[] {"hard", "difícil", "d", "h"}) {
+            assertEquals(Optional.of(Difficulty.HARD), Difficulty.parse(text), text);
+        }
+    }
+
+    // parse: mayúsculas aceptadas; cadena vacía como caso límite.
+    @Test
+    void parseIgnoresCaseAndRejectsEmpty() {
+        assertEquals(Optional.of(Difficulty.HARD), Difficulty.parse("HARD"));
+        assertEquals(Optional.empty(), Difficulty.parse(""));
+    }
 }
