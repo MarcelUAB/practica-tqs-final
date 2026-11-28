@@ -16,6 +16,11 @@ public enum Difficulty {
         this.maxMoves = maxMoves;
     }
 
+    /** Nombre que se muestra al jugador. */
+    public String label() {
+        return label;
+    }
+
     /** Indica si ese número de movimientos entra en el rango (extremos incluidos). */
     public boolean accepts(int moves) {
         return moves >= minMoves && moves <= maxMoves;
