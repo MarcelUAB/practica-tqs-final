@@ -51,4 +51,14 @@ class DifficultyTest {
         assertEquals(1, Difficulty.MEDIUM.distance(2));
         assertEquals(0, Difficulty.MEDIUM.distance(3));
     }
+
+    // distance: partición "por encima del rango" y límites de HARD.
+    // Caja blanca: recorre las dos ramas del método.
+    @Test
+    void distanceAboveRange() {
+        assertEquals(1, Difficulty.MEDIUM.distance(4));
+        assertEquals(3, Difficulty.EASY.distance(5));
+        assertEquals(1, Difficulty.HARD.distance(3));
+        assertEquals(0, Difficulty.HARD.distance(Integer.MAX_VALUE));
+    }
 }
