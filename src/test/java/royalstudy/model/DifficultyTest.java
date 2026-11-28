@@ -2,6 +2,7 @@ package royalstudy.model;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 /** Tests de Difficulty. */
@@ -36,7 +37,7 @@ class DifficultyTest {
         assertTrue(Difficulty.HARD.accepts(Integer.MAX_VALUE));
     }
 
-    // label
+    // label: método simple (getter), un valor por constante.
     @Test
     void labels() {
         assertEquals("Fácil", Difficulty.EASY.label());
@@ -60,5 +61,14 @@ class DifficultyTest {
         assertEquals(3, Difficulty.EASY.distance(5));
         assertEquals(1, Difficulty.HARD.distance(3));
         assertEquals(0, Difficulty.HARD.distance(Integer.MAX_VALUE));
+    }
+
+    // parse: una entrada válida por dificultad y una no válida.
+    @Test
+    void parseSpanishWords() {
+        assertEquals(Optional.of(Difficulty.EASY), Difficulty.parse("facil"));
+        assertEquals(Optional.of(Difficulty.MEDIUM), Difficulty.parse("medio"));
+        assertEquals(Optional.of(Difficulty.HARD), Difficulty.parse("dificil"));
+        assertEquals(Optional.empty(), Difficulty.parse("imposible"));
     }
 }
