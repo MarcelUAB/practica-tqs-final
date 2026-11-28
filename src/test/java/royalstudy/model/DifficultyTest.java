@@ -35,4 +35,12 @@ class DifficultyTest {
         assertTrue(Difficulty.HARD.accepts(4));
         assertTrue(Difficulty.HARD.accepts(Integer.MAX_VALUE));
     }
+
+    // label
+    @Test
+    void labels() {
+        assertEquals("Fácil", Difficulty.EASY.label());
+        assertEquals("Medio", Difficulty.MEDIUM.label());
+        assertEquals("Difícil", Difficulty.HARD.label());
+    }
 }
