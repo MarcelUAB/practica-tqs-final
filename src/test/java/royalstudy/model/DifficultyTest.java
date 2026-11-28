@@ -43,4 +43,12 @@ class DifficultyTest {
         assertEquals("Medio", Difficulty.MEDIUM.label());
         assertEquals("Difícil", Difficulty.HARD.label());
     }
+
+    // distance: particiones "por debajo del rango" y "dentro del rango".
+    @Test
+    void distanceBelowAndInsideRange() {
+        assertEquals(2, Difficulty.MEDIUM.distance(1));
+        assertEquals(1, Difficulty.MEDIUM.distance(2));
+        assertEquals(0, Difficulty.MEDIUM.distance(3));
+    }
 }
