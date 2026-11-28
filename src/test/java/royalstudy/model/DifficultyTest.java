@@ -92,4 +92,10 @@ class DifficultyTest {
         assertEquals(Optional.of(Difficulty.HARD), Difficulty.parse("HARD"));
         assertEquals(Optional.empty(), Difficulty.parse(""));
     }
+
+    // parse: caso límite, entrada null.
+    @Test
+    void parseNullIsEmpty() {
+        assertEquals(Optional.empty(), Difficulty.parse(null));
+    }
 }
