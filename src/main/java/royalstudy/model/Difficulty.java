@@ -1,5 +1,7 @@
 package royalstudy.model;
 
+import java.util.Optional;
+
 /** Dificultad según el mínimo de movimientos necesarios para resolver el reto. */
 public enum Difficulty {
     EASY("Fácil", 1, 2),
@@ -32,5 +34,15 @@ public enum Difficulty {
             return minMoves - moves;
         }
         return Math.max(0, moves - maxMoves);
+    }
+
+    /** Interpreta el nombre de una dificultad escrito por el usuario. */
+    public static Optional<Difficulty> parse(String text) {
+        return switch (text) {
+            case "facil" -> Optional.of(EASY);
+            case "medio" -> Optional.of(MEDIUM);
+            case "dificil" -> Optional.of(HARD);
+            default -> Optional.empty();
+        };
     }
 }
