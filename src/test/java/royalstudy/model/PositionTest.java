@@ -3,6 +3,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 //Tests de la casilla del tablero
 class PositionTest {
@@ -149,5 +150,19 @@ class PositionTest {
         for (int i = 0; i < Position.SIZE * Position.SIZE; i++) {
             assertEquals(i, Position.fromIndex(i).index());
         }
+    }
+
+    // ---------- fromIndex (versión 3: programación por contrato) ----------
+
+    /** Contrato, precondición, valor frontera: índice -1 (primer valor inválido por abajo). */
+    @Test
+    void fromIndexNegativeViolatesPrecondition() {
+        assertThrows(AssertionError.class, () -> Position.fromIndex(-1));
+    }
+
+    /** Contrato, precondición, valor frontera: índice 9 (primer valor inválido por arriba). */
+    @Test
+    void fromIndexNineViolatesPrecondition() {
+        assertThrows(AssertionError.class, () -> Position.fromIndex(9));
     }
 }
