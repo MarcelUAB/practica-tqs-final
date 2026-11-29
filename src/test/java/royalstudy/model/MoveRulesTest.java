@@ -132,4 +132,15 @@ class MoveRulesTest {
             assertEquals(expected, MoveRules.legalMoves(current).size());
         }
     }
+
+    // Contrato: argumentos nulos y casilla fuera del tablero (frontera 3).
+    @Test
+    void rejectsInvalidArguments() {
+        assertThrows(AssertionError.class, () -> MoveRules.legalMoves(null));
+        assertThrows(AssertionError.class, () -> MoveRules.legalMovesFrom(null, A1));
+        assertThrows(AssertionError.class, () -> MoveRules.legalMovesFrom(Board.empty(), null));
+        assertThrows(AssertionError.class,
+                () -> MoveRules.legalMovesFrom(Board.empty(), new Position(3, 0)));
+        assertThrows(AssertionError.class, () -> MoveRules.isLegal(Board.empty(), null));
+    }
 }
