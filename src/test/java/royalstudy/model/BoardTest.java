@@ -1,4 +1,5 @@
 package royalstudy.model;
+import java.util.Map;
 import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -172,5 +173,14 @@ class BoardTest {
     void findNullTypeViolatesPrecondition() {
         Board board = Board.empty();
         assertThrows(AssertionError.class, () -> board.find(null));
+    }
+
+    // ---------- pieces (versión 1) ----------
+
+    /** Caja negra, partición equivalente: una sola pieza. */
+    @Test
+    void piecesWithOnePieceHasOneEntry() {
+        Board board = Board.empty().withPiece(B2, PieceType.KING);
+        assertEquals(Map.of(B2, PieceType.KING), board.pieces());
     }
 }
