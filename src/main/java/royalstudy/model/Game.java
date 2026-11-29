@@ -126,8 +126,16 @@ public final class Game {
     private void finish(boolean solved) {
         phase = Phase.FINISHED;
         rounds++;
-        lastOutcome = Outcome.PERFECT; // v1: solo el caso perfecto
-        score++;
+        if(solved && estimate == challenge.optimalMoves()){
+            lastOutcome = Outcome.PERFECT;
+            score++;
+        } else if(solved) {
+            lastOutcome = Outcome.SOLVED_NOT_OPTIMAL;
+        } else {
+            lastOutcome = Outcome.FAILED;
+        }
+        // Postcondición: la ronda ha terminado y nunca hay más puntos que rondas
+        assert phase == Phase.FINISHED && score <= rounds;
     }
 
     public Outcome getLastOutcome() {
