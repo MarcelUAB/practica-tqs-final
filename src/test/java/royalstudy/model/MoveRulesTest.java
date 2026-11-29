@@ -37,4 +37,10 @@ class MoveRulesTest {
         assertEquals(8, targets(board, B2).size());
         assertTrue(targets(board, B2).contains("a1"));
     }
+
+    // Valor frontera: en la esquina no se puede salir del tablero.
+    @Test
+    void kingInCornerStaysInside() {
+        assertEquals(Set.of("a2", "b1", "b2"), targets(with(PieceType.KING, A1), A1));
+    }
 }
