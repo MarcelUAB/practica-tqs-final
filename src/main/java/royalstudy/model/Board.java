@@ -17,6 +17,8 @@ public final class Board {
 
     /** Pieza de la casilla, o null si está vacía. */
     public PieceType pieceAt(Position p) {
+        // Precondición: la casilla está dentro del tablero
+        assert p.isInside() : "casilla fuera del tablero: " + p;
         return cells[p.index()];
     }
 
