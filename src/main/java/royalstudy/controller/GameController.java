@@ -51,6 +51,7 @@ public final class GameController {
             case "est", "e" -> declareEstimate(parts);
             case "undo", "u" -> undo();
             case "reset", "r" -> reset();
+            case "hint", "pista" -> hint();
             default -> tryMove(parts);
         }
         return true;
@@ -133,5 +134,13 @@ public final class GameController {
         } else {
             view.showError("Solo puedes reiniciar mientras juegas (después de estimar).");
         }
+    }
+
+    private void hint() {
+        if (game.getPhase() != Game.Phase.PLAYING) {
+            view.showError("Las pistas están disponibles después de estimar.");
+            return;
+        }
+        game.hint().ifPresent(move -> view.showMessage("Pista: " + move));
     }
 }
