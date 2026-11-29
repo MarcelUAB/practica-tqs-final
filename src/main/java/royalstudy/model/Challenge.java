@@ -7,6 +7,6 @@ public record Challenge(Board board, Goal goal, List<Move> optimalSolution) {
 
     /** Mínimo de movimientos necesarios para resolver el reto. */
     public int optimalMoves() {
-        return 0; // esqueleto
+        return optimalSolution.size();
     }
 }
