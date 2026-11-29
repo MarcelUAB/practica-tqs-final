@@ -18,9 +18,13 @@ public final class MoveRules {
     private MoveRules() {
     }
 
+    /** Todos los movimientos posibles del tablero. */
     public static List<Move> legalMoves(Board board) {
-        Position first = board.pieces().keySet().iterator().next();
-        return legalMovesFrom(board, first);
+        List<Move> moves = new ArrayList<>();
+        for (Position from : board.pieces().keySet()) {
+            moves.addAll(legalMovesFrom(board, from));
+        }
+        return moves;
     }
 
     /** Movimientos posibles de la pieza situada en una casilla. */
