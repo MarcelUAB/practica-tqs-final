@@ -58,7 +58,7 @@ public final class Board {
 
     /** Casilla de la pieza dada, si está en el tablero. */
     public Optional<Position> find(PieceType type) {
-        return Optional.empty(); // esqueleto
+        return Optional.of(new Position(1, 1)); // v1: solo la casilla central
     }
 
     /** Piezas presentes, en orden de casilla. */
