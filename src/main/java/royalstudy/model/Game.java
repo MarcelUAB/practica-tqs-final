@@ -51,9 +51,17 @@ public final class Game {
     }
 
     public MoveResult playMove(Move move) {
+        if (!MoveRules.isLegal(current, move)) {
+            return MoveResult.ILLEGAL;
+        }
         current = current.apply(move);
         moves.add(move);
-        return MoveResult.OK; // v1: solo la jugada normal
+
+        if (challenge.goal().isSatisfied(current)) {
+            phase = Phase.FINISHED;
+            return MoveResult.GOAL_REACHED;
+        }
+        return MoveResult.OK;
     }
 
     public boolean undo() {
