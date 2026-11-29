@@ -76,7 +76,9 @@ public final class Game {
         }
     }
     public boolean undo() {
-        return false; // esqueleto
+        moves.remove(moves.size() - 1);
+        current = challenge.board();
+        return true; // v1: solo cubre deshacer la única jugada
     }
 
     public boolean resetAttempt() {
