@@ -78,4 +78,12 @@ class MoveRulesTest {
         Board board = with(PieceType.ROOK, A1).withPiece(new Position(1, 0), PieceType.KING);
         assertEquals(Set.of("a2", "b1", "c1"), targets(board, A1));
     }
+
+    // Alfil: diagonal libre y diagonal bloqueada con captura.
+    @Test
+    void bishopSlidesDiagonally() {
+        assertEquals(Set.of("b2", "c3"), targets(with(PieceType.BISHOP, A1), A1));
+        Board blocked = with(PieceType.BISHOP, A1).withPiece(B2, PieceType.KING);
+        assertEquals(Set.of("b2"), targets(blocked, A1));
+    }
 }
