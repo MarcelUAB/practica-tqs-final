@@ -332,4 +332,29 @@ class GameTest {
         assertEquals(challenge.board(), game.getCurrentBoard());
         assertTrue(game.getMovesPlayed().isEmpty());
     }
+
+    // ---------- undo (versión 2: cuándo no se puede deshacer) ----------
+
+    /** Decision/condition, C2 verdadera: en fase PLAYING pero sin jugadas. */
+    @Test
+    void undoWithoutMovesReturnsFalse() {
+        assertFalse(playingGame(twoMovesChallenge(), 5).undo());
+    }
+
+    /** Decision/condition, C1 verdadera: antes de estimar. */
+    @Test
+    void undoBeforeEstimateReturnsFalse() {
+        Game game = gameWith(twoMovesChallenge());
+        game.startNewChallenge(Difficulty.EASY);
+        assertFalse(game.undo());
+    }
+
+    /** Decision/condition, C1 verdadera: con la ronda ya terminada. */
+    @Test
+    void undoAfterRoundFinishedReturnsFalse() {
+        Game game = playingGame(oneMoveChallenge(), 3);
+        game.playMove(new Move(A1, A3));
+        assertFalse(game.undo());
+        assertEquals(1, game.getMovesPlayed().size());
+    }
 }
