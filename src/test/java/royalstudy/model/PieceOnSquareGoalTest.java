@@ -15,4 +15,17 @@ class PieceOnSquareGoalTest {
         assertTrue(goal.isSatisfied(Board.empty().withPiece(target, PieceType.KNIGHT)));
         assertFalse(goal.isSatisfied(Board.empty()));
     }
+
+    // isSatisfied: partición "otra pieza en el destino".
+    @Test
+    void otherPieceOnTarget() {
+        assertFalse(goal.isSatisfied(Board.empty().withPiece(target, PieceType.ROOK)));
+    }
+
+    // isSatisfied: partición "pieza correcta en otra casilla" (la contigua).
+    @Test
+    void expectedPieceOnAnotherSquare() {
+        Board board = Board.empty().withPiece(new Position(2, 1), PieceType.KNIGHT);
+        assertFalse(goal.isSatisfied(board));
+    }
 }
