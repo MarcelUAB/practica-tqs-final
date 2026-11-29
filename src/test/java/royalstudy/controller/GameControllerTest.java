@@ -176,4 +176,35 @@ class GameControllerTest {
         verify(view).showError(error);
         verify(game, never()).playMove(any());
     }
+
+    // ILLEGAL: error y no se redibuja.
+    @Test
+    void illegalMove() {
+        phase(Game.Phase.PLAYING);
+        when(game.playMove(any())).thenReturn(Game.MoveResult.ILLEGAL);
+        run("a1 a2");
+        verify(view).showError("Movimiento ilegal.");
+        verify(view).render(game);
+    }
+
+    // OK: se redibuja sin mostrar resultado.
+    @Test
+    void okMove() {
+        phase(Game.Phase.PLAYING);
+        when(game.playMove(any())).thenReturn(Game.MoveResult.OK);
+        run("a1 a2");
+        verify(view, times(2)).render(game);
+        verify(view, never()).showOutcome(game);
+    }
+
+    // GOAL_REACHED y OUT_OF_MOVES: se redibuja y se muestra el resultado.
+    @ParameterizedTest
+    @CsvSource({"GOAL_REACHED", "OUT_OF_MOVES"})
+    void finishingMove(Game.MoveResult result) {
+        phase(Game.Phase.PLAYING);
+        when(game.playMove(any())).thenReturn(result);
+        run("a1 a2");
+        verify(view, times(2)).render(game);
+        verify(view).showOutcome(game);
+    }
 }
