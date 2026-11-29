@@ -1,4 +1,5 @@
 package royalstudy.model;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 
@@ -69,6 +70,12 @@ public final class Board {
 
     /** Piezas presentes, en orden de casilla. */
     public Map<Position, PieceType> pieces() {
-        return Map.of(new Position(1, 1), PieceType.KING); // v1: caso fijo
+        Map<Position, PieceType> map = new LinkedHashMap<>();
+        for (int i = 0; i < cells.length; i++) {
+            if (cells[i] != null) {
+                map.put(Position.fromIndex(i), cells[i]);
+            }
+        }
+        return map;
     }
 }
