@@ -65,4 +65,27 @@ class BfsSolverTest {
         Goal goal = new PieceOnSquareGoal(PieceType.ROOK, A3);
         assertEquals(Optional.of(List.of(new Move(A1, A3))), solver.solve(rookAndKing(), goal));
     }
+
+    // ---------- solve (versión 4: búsqueda completa) ----------
+
+    /** Caja negra, partición equivalente: objetivo a 2 movimientos, la solución más corta. */
+    @Test
+    void solveTwoMovesGoalReturnsShortestPath() {
+        Goal goal = new PieceOnSquareGoal(PieceType.ROOK, C3);
+        List<Move> path = solver.solve(rookAndKing(), goal).orElseThrow();
+        assertEquals(2, path.size());
+        assertTrue(goal.isSatisfied(play(rookAndKing(), path)));
+    }
+
+    /** Caja negra, partición equivalente: con 3 piezas, dejar 1 exige 2 capturas como mínimo. */
+    @Test
+    void solvePieceCountGoalReturnsMinimumCaptures() {
+        Board board = Board.empty()
+                .withPiece(A1, PieceType.ROOK)
+                .withPiece(A3, PieceType.KING)
+                .withPiece(C3, PieceType.KNIGHT);
+        List<Move> path = solver.solve(board, new PieceCountGoal(1)).orElseThrow();
+        assertEquals(2, path.size());
+        assertEquals(1, play(board, path).pieceCount());
+    }
 }
