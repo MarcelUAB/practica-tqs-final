@@ -464,4 +464,21 @@ class GameTest {
     void giveUpBeforeAnyChallengeReturnsFalse() {
         assertFalse(gameWith(oneMoveChallenge()).giveUp());
     }
+
+    // ---------- hint (versión 1) ----------
+
+    /** Doble a mano de Solver: la pista es la primera jugada de su solución. */
+    @Test
+    void hintReturnsFirstMoveOfSolverSolution() {
+        Move first = new Move(A1, C1);
+        StubSolver solver = new StubSolver(Optional.of(List.of(first, new Move(C1, C3))));
+        Challenge challenge = twoMovesChallenge();
+        Game game = new Game(new StubChallengeSource(challenge), solver);
+        game.startNewChallenge(Difficulty.EASY);
+        game.declareEstimate(3);
+        assertEquals(Optional.of(first), game.hint());
+        assertEquals(1, solver.calls());
+        assertEquals(challenge.board(), solver.lastBoard());
+        assertSame(challenge.goal(), solver.lastGoal());
+    }
 }
