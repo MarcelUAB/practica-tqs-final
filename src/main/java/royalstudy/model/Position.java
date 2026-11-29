@@ -31,7 +31,9 @@ public record Position(int row, int col) {
         if (text == null || text.length() != 2) {
             return Optional.empty();
         }
-        Position p = new Position(text.charAt(1) - '1', text.charAt(0) - 'a');
+        Position p = new Position(
+                text.charAt(1) - '1',
+                Character.toLowerCase(text.charAt(0)) - 'a');
         return p.isInside() ? Optional.of(p) : Optional.empty();
     }
 
