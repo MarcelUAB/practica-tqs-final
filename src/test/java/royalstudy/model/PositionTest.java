@@ -103,4 +103,19 @@ class PositionTest {
         assertEquals(0, new Position(0, 0).index());
         assertEquals(2, new Position(0, 2).index());
     }
+
+    // ---------- index (versión 2: resto de filas) ----------
+
+    /** Caja negra, partición equivalente: filas 1 y 2 suman un desplazamiento por fila. */
+    @Test
+    void indexLaterRowsAddRowOffset() {
+        assertEquals(3, new Position(1, 0).index());
+        assertEquals(4, new Position(1, 1).index());
+    }
+
+    /** Caja negra, valor límite: última casilla del tablero. */
+    @Test
+    void indexLastSquareIsEight() {
+        assertEquals(8, new Position(2, 2).index());
+    }
 }
