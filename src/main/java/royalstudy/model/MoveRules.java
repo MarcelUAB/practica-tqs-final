@@ -38,8 +38,9 @@ public final class MoveRules {
         return moves;
     }
 
+    /** Indica si el movimiento está permitido. */
     public static boolean isLegal(Board board, Move move) {
-        return !board.isEmpty(move.from());
+        return legalMovesFrom(board, move.from()).contains(move);
     }
 
     /** Rey y caballo: saltos fijos; no les afectan las piezas intermedias. */
