@@ -1,6 +1,7 @@
 package royalstudy.controller;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doThrow;
@@ -19,6 +20,8 @@ import org.mockito.InOrder;
 import org.mockito.stubbing.OngoingStubbing;
 import royalstudy.model.Difficulty;
 import royalstudy.model.Game;
+import royalstudy.model.Move;
+import royalstudy.model.Position;
 import royalstudy.view.GameView;
 
 /** Tests de GameController con mock objects de Mockito. */
@@ -139,5 +142,15 @@ class GameControllerTest {
         doThrow(new IllegalArgumentException("minimo 1")).when(game).declareEstimate(0);
         run("est 0");
         verify(view).showError("minimo 1");
+    }
+
+    // Data driven: los tres formatos producen el mismo movimiento.
+    @ParameterizedTest
+    @ValueSource(strings = {"a1 c2", "a1-c2", "a1c2"})
+    void moveFormats(String command) {
+        phase(Game.Phase.PLAYING);
+        when(game.playMove(any())).thenReturn(Game.MoveResult.OK);
+        run(command);
+        verify(game).playMove(new Move(new Position(0, 0), new Position(1, 2)));
     }
 }
