@@ -40,6 +40,12 @@ public final class Game {
     }
 
     public void declareEstimate(int movesEstimate) {
+        if (phase != Phase.AWAITING_ESTIMATE) {
+            throw new IllegalStateException("Ya has hecho la estimación de este reto");
+        }
+        if (movesEstimate < 1) {
+            throw new IllegalArgumentException("La estimación debe ser al menos 1");
+        }
         estimate = movesEstimate;
         phase = Phase.PLAYING;
     }
