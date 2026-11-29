@@ -47,7 +47,7 @@ public final class Board {
 
     /** Número de piezas en el tablero. */
     public int pieceCount() {
-        return -1; // esqueleto
+        return 0; // v1: solo cubre tablero vaciio
     }
 
     /** Casilla de la pieza dada, si está en el tablero. */
