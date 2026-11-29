@@ -41,4 +41,19 @@ class BfsSolverTest {
         Goal goal = new PieceOnSquareGoal(PieceType.ROOK, A1);
         assertEquals(Optional.of(List.of()), solver.solve(rookAndKing(), goal));
     }
+
+    // ---------- solve (versión 2: objetivo inalcanzable) ----------
+
+    /** Caja negra, partición equivalente: no se puede quedar sin piezas (0 es inalcanzable). */
+    @Test
+    void solveUnreachableGoalReturnsEmpty() {
+        assertTrue(solver.solve(rookAndKing(), new PieceCountGoal(0)).isEmpty());
+    }
+
+    /** Caja negra, partición equivalente: una pieza que no está en el tablero no puede aparecer. */
+    @Test
+    void solveMissingPieceGoalReturnsEmpty() {
+        Goal goal = new PieceOnSquareGoal(PieceType.QUEEN, A1);
+        assertTrue(solver.solve(rookAndKing(), goal).isEmpty());
+    }
 }
