@@ -2,7 +2,7 @@ package royalstudy.model;
 
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
 
 /** Tests del tablero 3x3 inmutable. */
@@ -25,5 +25,21 @@ class BoardTest {
     @Test
     void emptyBoardCornerSquareIsEmpty() {
         assertTrue(Board.empty().isEmpty(A1));
+    }
+
+    // ---------- pieceAt / isEmpty (versión 2: contrato) ----------
+
+    /** Contrato, precondición, valor frontera: fila 3 (primer valor fuera del tablero). */
+    @Test
+    void pieceAtOutsideBoardViolatesPrecondition() {
+        Board board = Board.empty();
+        assertThrows(AssertionError.class, () -> board.pieceAt(new Position(3, 0)));
+    }
+
+    /** Contrato, precondición, valor frontera: columna -1 (primer valor fuera). */
+    @Test
+    void isEmptyOutsideBoardViolatesPrecondition() {
+        Board board = Board.empty();
+        assertThrows(AssertionError.class, () -> board.isEmpty(new Position(0, -1)));
     }
 }
