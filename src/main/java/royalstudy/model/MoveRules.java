@@ -20,6 +20,7 @@ public final class MoveRules {
 
     /** Todos los movimientos posibles del tablero. */
     public static List<Move> legalMoves(Board board) {
+        assert board != null : "tablero nulo";
         List<Move> moves = new ArrayList<>();
         for (Position from : board.pieces().keySet()) {
             moves.addAll(legalMovesFrom(board, from));
@@ -29,6 +30,9 @@ public final class MoveRules {
 
     /** Movimientos posibles de la pieza situada en una casilla. */
     public static List<Move> legalMovesFrom(Board board, Position from) {
+        // Precondiciones
+        assert board != null : "tablero nulo";
+        assert from != null && from.isInside() : "casilla no valida";
         PieceType type = board.pieceAt(from);
         if (type == null) {
             return List.of();
@@ -49,6 +53,7 @@ public final class MoveRules {
 
     /** Indica si el movimiento está permitido. */
     public static boolean isLegal(Board board, Move move) {
+        assert move != null : "movimiento nulo";
         return legalMovesFrom(board, move.from()).contains(move);
     }
 
