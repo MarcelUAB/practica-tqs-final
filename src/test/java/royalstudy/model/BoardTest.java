@@ -2,12 +2,10 @@ package royalstudy.model;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /** Tests del tablero 3x3 inmutable. */
 class BoardTest {
@@ -278,5 +276,31 @@ class BoardTest {
                 .withPiece(C3, PieceType.QUEEN)
                 .withPiece(A1, PieceType.ROOK);
         assertEquals(first, second);
+    }
+
+    // ---------- equals / hashCode (versión 2) ----------
+
+    /** Caja negra, partición equivalente: mismo tipo de pieza en distinta casilla. */
+    @Test
+    void equalsDifferentPiecesAreNotEqual() {
+        Board first = Board.empty().withPiece(A1, PieceType.ROOK);
+        Board second = Board.empty().withPiece(C3, PieceType.ROOK);
+        assertNotEquals(first, second);
+    }
+
+    /** Caja negra, partición equivalente: comparar con null y con otro tipo. */
+    @Test
+    void equalsNullAndOtherTypeAreNotEqual() {
+        Board board = Board.empty();
+        assertFalse(board.equals(null));
+        assertFalse(board.equals("tablero"));
+    }
+
+    /** Contrato de equals/hashCode: tableros iguales tienen el mismo hashCode. */
+    @Test
+    void hashCodeEqualBoardsHaveSameHashCode() {
+        Board first = Board.empty().withPiece(A1, PieceType.ROOK);
+        Board second = Board.empty().withPiece(A1, PieceType.ROOK);
+        assertEquals(first.hashCode(), second.hashCode());
     }
 }
