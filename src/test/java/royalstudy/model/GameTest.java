@@ -233,4 +233,44 @@ class GameTest {
         assertEquals(Game.MoveResult.GOAL_REACHED, game.playMove(new Move(A1, A3)));
         assertEquals(Game.Phase.FINISHED, game.getPhase());
     }
+
+    // ---------- playMove (versión 3: sin movimientos, estado y contrato) ----------
+
+    /** Path coverage, camino 3: se agota la estimación sin cumplir el objetivo. */
+    @Test
+    void playMoveExhaustingEstimateReturnsOutOfMoves() {
+        Game game = playingGame(twoMovesChallenge(), 1);
+        assertEquals(Game.MoveResult.OUT_OF_MOVES, game.playMove(new Move(A1, C1)));
+        assertEquals(Game.Phase.FINISHED, game.getPhase());
+    }
+
+    /** Caja negra, valor límite: con una jugada de margen todavía devuelve OK. */
+    @Test
+    void playMoveWithOneMoveLeftReturnsOk() {
+        Game game = playingGame(twoMovesChallenge(), 2);
+        assertEquals(Game.MoveResult.OK, game.playMove(new Move(A1, C1)));
+    }
+
+    /** Caja negra, valor límite: cumplir el objetivo en la última jugada es GOAL_REACHED. */
+    @Test
+    void playMoveGoalOnLastAllowedMoveIsGoalReached() {
+        Game game = playingGame(twoMovesChallenge(), 2);
+        game.playMove(new Move(A1, C1));
+        assertEquals(Game.MoveResult.GOAL_REACHED, game.playMove(new Move(C1, C3)));
+    }
+
+    /** Caja negra, partición equivalente: no se puede jugar fuera de la fase PLAYING. */
+    @Test
+    void playMoveOutsidePlayingPhaseIsRejected() {
+        Game game = gameWith(twoMovesChallenge());
+        game.startNewChallenge(Difficulty.EASY);
+        assertThrows(IllegalStateException.class, () -> game.playMove(new Move(A1, C1)));
+    }
+
+    /** Contrato, precondición: el movimiento no puede ser nulo. */
+    @Test
+    void playMoveNullMoveViolatesPrecondition() {
+        Game game = playingGame(twoMovesChallenge(), 3);
+        assertThrows(AssertionError.class, () -> game.playMove(null));
+    }
 }
