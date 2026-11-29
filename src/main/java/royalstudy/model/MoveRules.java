@@ -22,9 +22,13 @@ public final class MoveRules {
         return moves;
     }
 
+    /** Rey y caballo: saltos fijos; no les afectan las piezas intermedias. */
     private static void addSteps(Position from, int[][] deltas, List<Move> out) {
         for (int[] d : deltas) {
-            out.add(new Move(from, from.offset(d[0], d[1])));
+            Position to = from.offset(d[0], d[1]);
+            if (to.isInside()) {
+                out.add(new Move(from, to));
+            }
         }
     }
 }
