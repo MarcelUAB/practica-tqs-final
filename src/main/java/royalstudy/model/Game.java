@@ -105,7 +105,7 @@ public final class Game {
     }
 
     public Optional<Move> hint() {
-        return Optional.empty(); // esqueleto
+        return Optional.of(solver.solve(current, challenge.goal()).get().get(0));
     }
 
     public Challenge getChallenge() {
