@@ -115,4 +115,21 @@ class MoveRulesTest {
     void legalMovesOfSinglePiece() {
         assertEquals(3, MoveRules.legalMoves(with(PieceType.KING, A1)).size());
     }
+
+    // Loop testing: 0 vueltas (tablero vacío), 2 y n (5 piezas).
+    @Test
+    void legalMovesOfEveryPiece() {
+        assertEquals(List.of(), MoveRules.legalMoves(Board.empty()));
+        for (int pieces : new int[] {2, 5}) {
+            Board board = Board.empty();
+            for (int i = 0; i < pieces; i++) {
+                board = board.withPiece(Position.fromIndex(i), PieceType.values()[i]);
+            }
+            Board current = board;
+            long expected = current.pieces().keySet().stream()
+                    .mapToLong(from -> MoveRules.legalMovesFrom(current, from).size())
+                    .sum();
+            assertEquals(expected, MoveRules.legalMoves(current).size());
+        }
+    }
 }
