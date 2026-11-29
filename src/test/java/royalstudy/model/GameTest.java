@@ -406,4 +406,23 @@ class GameTest {
         assertEquals(5, game.getEstimate());
         assertEquals(Game.Phase.PLAYING, game.getPhase());
     }
+
+    // ---------- resetAttempt (versión 2: fases en las que no se puede) ----------
+
+    /** Caja negra, partición equivalente: antes de estimar no se puede reiniciar. */
+    @Test
+    void resetAttemptBeforeEstimateReturnsFalse() {
+        Game game = gameWith(twoMovesChallenge());
+        game.startNewChallenge(Difficulty.EASY);
+        assertFalse(game.resetAttempt());
+    }
+
+    /** Caja negra, partición equivalente: con la ronda terminada no se puede reiniciar. */
+    @Test
+    void resetAttemptAfterRoundFinishedReturnsFalse() {
+        Game game = playingGame(oneMoveChallenge(), 3);
+        game.playMove(new Move(A1, A3));
+        assertFalse(game.resetAttempt());
+        assertEquals(1, game.getMovesPlayed().size());
+    }
 }
