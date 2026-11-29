@@ -93,4 +93,12 @@ class GameControllerTest {
         verify(game, times(2)).startNewChallenge(Difficulty.HARD);
         verify(game, times(2)).startNewChallenge(Difficulty.EASY);
     }
+
+    // Partición no válida: se avisa y no se genera otro reto.
+    @Test
+    void newWithUnknownDifficulty() {
+        run("new x");
+        verify(view).showError(anyString());
+        verify(game).startNewChallenge(Difficulty.EASY);
+    }
 }
