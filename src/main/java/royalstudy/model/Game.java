@@ -105,7 +105,9 @@ public final class Game {
     }
 
     public Optional<Move> hint() {
-        return Optional.of(solver.solve(current, challenge.goal()).get().get(0));
+        requirePhase(Phase.PLAYING);
+        return solver.solve(current, challenge.goal())
+                .flatMap(path -> path.stream().findFirst());
     }
 
     public Challenge getChallenge() {
