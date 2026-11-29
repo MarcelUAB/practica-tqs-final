@@ -28,7 +28,7 @@ public record Position(int row, int col) {
     }
 
     public static Optional<Position> parse(String text) {
-        return Optional.empty();
+        return Optional.of(new Position(text.charAt(1) - '1', text.charAt(0) - 'a'));
     }
 
     @Override
