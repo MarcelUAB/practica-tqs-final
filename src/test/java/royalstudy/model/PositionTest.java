@@ -1,5 +1,6 @@
 package royalstudy.model;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.Test;
 
 //Tests de la casilla del tablero
@@ -18,5 +19,40 @@ class PositionTest {
     void isInsideCornersAreInside() {
         assertTrue(new Position(0, 0).isInside());
         assertTrue(new Position(2, 2).isInside());
+    }
+
+    // tests de isInside v2: casillas fuera del tablero
+
+    // Caja negra, partición equivalente: fila por debajo del rango.
+    @Test
+    void isInsideRowBelowRangeIsOutside() {
+        assertFalse(new Position(-1, 1).isInside());
+    }
+
+    //Caja negra, partición equivalente: fila por encima del rango.
+    @Test
+    void isInsideRowAboveRangeIsOutside() {
+        assertFalse(new Position(3, 1).isInside());
+    }
+
+    //Caja negra, partición equivalente: columna por debajo del rango. */
+    @Test
+    void isInsideColBelowRangeIsOutside() {
+        assertFalse(new Position(1, -1).isInside());
+    }
+
+    //Caja negra, partición equivalente: columna por encima del rango. */
+    @Test
+    void isInsideColAboveRangeIsOutside() {
+        assertFalse(new Position(1, 3).isInside());
+    }
+
+    //Caja negra, valores frontera: primer valor fuera en cada extremo. */
+    @Test
+    void isInsideFirstValuesOutsideBoundary() {
+        assertFalse(new Position(-1, 0).isInside());
+        assertFalse(new Position(0, -1).isInside());
+        assertFalse(new Position(3, 2).isInside());
+        assertFalse(new Position(2, 3).isInside());
     }
 }
