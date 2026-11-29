@@ -47,7 +47,13 @@ public final class Board {
 
     /** Número de piezas en el tablero. */
     public int pieceCount() {
-        return 0; // v1: solo cubre tablero vaciio
+        int count = 0;
+        for (PieceType type : cells) {
+            if (type != null) {
+                count++;
+            }
+        }
+        return count;
     }
 
     /** Casilla de la pieza dada, si está en el tablero. */
