@@ -44,8 +44,18 @@ public final class GameController {
                 return false;
             }
             case "help", "h", "ayuda" -> view.showHelp();
+            case "new", "n", "nuevo" -> newChallenge(parts);
             default -> view.showError("Comando no reconocido. Escribe 'help' para ver la ayuda.");
         }
         return true;
+    }
+
+    private void newChallenge(String[] parts) {
+        if (parts.length > 1) {
+            difficulty = Difficulty.parse(parts[1]).orElseThrow();
+        }
+        view.showMessage("Generando reto (" + difficulty.label() + ")...");
+        game.startNewChallenge(difficulty);
+        view.render(game);
     }
 }
