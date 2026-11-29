@@ -93,4 +93,12 @@ class MoveRulesTest {
         assertEquals(Set.of("a2", "a3", "b1", "c1", "b2", "c3"),
                 targets(with(PieceType.QUEEN, A1), A1));
     }
+
+    // Partición válida; casilla de origen vacía como no válida.
+    @Test
+    void isLegalAcceptsPieceMove() {
+        Board board = with(PieceType.ROOK, A1);
+        assertTrue(MoveRules.isLegal(board, new Move(A1, new Position(2, 0))));
+        assertFalse(MoveRules.isLegal(board, new Move(B2, A1)));
+    }
 }
