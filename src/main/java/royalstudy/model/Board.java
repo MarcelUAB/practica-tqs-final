@@ -1,4 +1,5 @@
 package royalstudy.model;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -93,6 +94,11 @@ public final class Board {
 
     @Override
     public boolean equals(Object o) {
-        return o instanceof Board; // v1: cualquier tablero es igual
+        return o instanceof Board other && Arrays.equals(cells, other.cells);
+    }
+
+    @Override
+    public int hashCode() {
+        return Arrays.hashCode(cells);
     }
 }
