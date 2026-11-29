@@ -285,4 +285,38 @@ class GameTest {
         assertEquals(1, game.getScore());
         assertEquals(1, game.getRounds());
     }
+
+    // ---------- Resultado de la ronda (versión 2: resto de resultados) ----------
+
+    /** Caja negra, partición equivalente: resuelto con estimación mayor no da punto. */
+    @Test
+    void solvingWithLargerEstimateIsNotOptimal() {
+        Game game = playingGame(oneMoveChallenge(), 3);
+        game.playMove(new Move(A1, A3));
+        assertEquals(Game.Outcome.SOLVED_NOT_OPTIMAL, game.getLastOutcome());
+        assertEquals(0, game.getScore());
+        assertEquals(1, game.getRounds());
+    }
+
+    /** Caja negra, partición equivalente: quedarse sin jugadas es FAILED. */
+    @Test
+    void runningOutOfMovesFails() {
+        Game game = playingGame(twoMovesChallenge(), 1);
+        game.playMove(new Move(A1, C1));
+        assertEquals(Game.Outcome.FAILED, game.getLastOutcome());
+        assertEquals(0, game.getScore());
+        assertEquals(1, game.getRounds());
+    }
+
+    /** Caja negra: las rondas se acumulan pero solo las PERFECT puntúan. */
+    @Test
+    void roundsAccumulateButOnlyPerfectScores() {
+        Game game = playingGame(oneMoveChallenge(), 1);
+        game.playMove(new Move(A1, A3));
+        game.startNewChallenge(Difficulty.EASY);
+        game.declareEstimate(3);
+        game.playMove(new Move(A1, A3));
+        assertEquals(2, game.getRounds());
+        assertEquals(1, game.getScore());
+    }
 }
