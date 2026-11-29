@@ -20,16 +20,20 @@ public final class MoveRules {
 
     /** Movimientos posibles de la pieza situada en una casilla. */
     public static List<Move> legalMovesFrom(Board board, Position from) {
-        List<Move> moves = new ArrayList<>();
         PieceType type = board.pieceAt(from);
-        if (type == PieceType.KING) {
-            addSteps(from, KING_STEPS, moves);
-        } else if (type == PieceType.KNIGHT) {
-            addSteps(from, KNIGHT_JUMPS, moves);
-        } else if (type == PieceType.ROOK) {
-            addSlides(board, from, ROOK_DIRS, moves);
-        } else if (type == PieceType.BISHOP) {
-            addSlides(board, from, BISHOP_DIRS, moves);
+        if (type == null) {
+            return List.of();
+        }
+        List<Move> moves = new ArrayList<>();
+        switch (type) {
+            case KING -> addSteps(from, KING_STEPS, moves);
+            case KNIGHT -> addSteps(from, KNIGHT_JUMPS, moves);
+            case ROOK -> addSlides(board, from, ROOK_DIRS, moves);
+            case BISHOP -> addSlides(board, from, BISHOP_DIRS, moves);
+            case QUEEN -> {
+                addSlides(board, from, ROOK_DIRS, moves);
+                addSlides(board, from, BISHOP_DIRS, moves);
+            }
         }
         return moves;
     }
