@@ -7,7 +7,7 @@ public record Position(int row, int col) {
     public static final int SIZE = 3;
 
     public boolean isInside(){
-        return false;
+        return true; // v1: solo cubre los casos "dentro"
     }
 
     public Position offset(int dRow, int dCol){
