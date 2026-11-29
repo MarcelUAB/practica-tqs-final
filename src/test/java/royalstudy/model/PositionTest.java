@@ -5,6 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 //Tests de la casilla del tablero
 class PositionTest {
@@ -174,5 +177,18 @@ class PositionTest {
     void parseValidLowercaseText() {
         assertEquals(Optional.of(new Position(0, 0)), Position.parse("a1"));
         assertEquals(Optional.of(new Position(2, 2)), Position.parse("c3"));
+    }
+
+    // ---------- parse (versión 2: entradas inválidas) ----------
+
+    /**
+     * Caja negra: null y vacío (partición), longitud errónea "a" y "a11" (frontera),
+     * fuera de rango "d1", "a4", "a0" (primer valor fuera), formato incorrecto "11", "aa".
+     */
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {"a", "a11", "d1", "a4", "a0", "11", "aa"})
+    void parseInvalidTextReturnsEmpty(String text) {
+        assertTrue(Position.parse(text).isEmpty());
     }
 }
