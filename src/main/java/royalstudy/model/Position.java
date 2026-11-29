@@ -19,7 +19,12 @@ public record Position(int row, int col) {
     }
 
     public static Position fromIndex(int index) {
-        return new Position(index / SIZE, index % SIZE);
+        // Precondición: el índice está dentro del tablero (0..SIZE*SIZE-1)
+        assert index >= 0 && index < SIZE * SIZE : "indice fuera de rango: " + index;
+        Position result = new Position(index / SIZE, index % SIZE);
+        // Postcondición: la casilla está dentro del tablero y su índice coincide
+        assert result.isInside() && result.index() == index;
+        return result;
     }
 
     public static Optional<Position> parse(String text) {
