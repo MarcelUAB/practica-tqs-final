@@ -241,4 +241,28 @@ class BoardTest {
         board.apply(new Move(A1, A3));
         assertEquals(PieceType.ROOK, board.pieceAt(A1));
     }
+
+    // ---------- apply (versión 3: contrato) ----------
+
+    /** Contrato, precondición: el origen debe tener una pieza. */
+    @Test
+    void applyFromEmptySquareViolatesPrecondition() {
+        Board board = Board.empty();
+        assertThrows(AssertionError.class, () -> board.apply(new Move(A1, A3)));
+    }
+
+    /** Contrato, precondición: origen y destino no pueden ser la misma casilla. */
+    @Test
+    void applyToSameSquareViolatesPrecondition() {
+        Board board = Board.empty().withPiece(A1, PieceType.ROOK);
+        assertThrows(AssertionError.class, () -> board.apply(new Move(A1, A1)));
+    }
+
+    /** Contrato, precondición, valor frontera: destino fuera del tablero (fila 3). */
+    @Test
+    void applyToOutsideSquareViolatesPrecondition() {
+        Board board = Board.empty().withPiece(A1, PieceType.ROOK);
+        assertThrows(AssertionError.class,
+                () -> board.apply(new Move(A1, new Position(3, 0))));
+    }
 }
