@@ -97,6 +97,9 @@ public final class Game {
     }
 
     public boolean giveUp() {
+        if(phase == Phase.FINISHED) {
+            return false;
+        }
         finish(false);
         return true;
     }
