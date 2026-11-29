@@ -71,4 +71,11 @@ class MoveRulesTest {
     void rookSlidesOnEmptyBoard() {
         assertEquals(Set.of("a2", "a3", "b1", "c1"), targets(with(PieceType.ROOK, A1), A1));
     }
+
+    // Loop testing: el bucle interior da 0 vueltas (borde), 1 (pieza contigua) y 2 (libre).
+    @Test
+    void rookStopsAtFirstPiece() {
+        Board board = with(PieceType.ROOK, A1).withPiece(new Position(1, 0), PieceType.KING);
+        assertEquals(Set.of("a2", "b1", "c1"), targets(board, A1));
+    }
 }
