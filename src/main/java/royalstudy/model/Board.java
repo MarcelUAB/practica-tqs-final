@@ -43,7 +43,7 @@ public final class Board {
 
     /** Tablero nuevo tras aplicar el movimiento (sin validarlo; captura si hay pieza). */
     public Board apply(Move move) {
-        return null; // esqueleto
+        return withPiece(move.to(), pieceAt(move.from())); // v1: no vacía el origen
     }
 
     /** Número de piezas en el tablero. */
