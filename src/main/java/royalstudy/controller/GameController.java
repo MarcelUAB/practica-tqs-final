@@ -50,6 +50,7 @@ public final class GameController {
             case "new", "n", "nuevo" -> newChallenge(parts);
             case "est", "e" -> declareEstimate(parts);
             case "undo", "u" -> undo();
+            case "reset", "r" -> reset();
             default -> tryMove(parts);
         }
         return true;
@@ -123,6 +124,14 @@ public final class GameController {
             view.render(game);
         } else {
             view.showError("No hay nada que deshacer.");
+        }
+    }
+
+    private void reset() {
+        if (game.resetAttempt()) {
+            view.render(game);
+        } else {
+            view.showError("Solo puedes reiniciar mientras juegas (después de estimar).");
         }
     }
 }
