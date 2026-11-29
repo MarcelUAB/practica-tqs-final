@@ -265,4 +265,18 @@ class BoardTest {
         assertThrows(AssertionError.class,
                 () -> board.apply(new Move(A1, new Position(3, 0))));
     }
+
+    // ---------- equals (versión 1) ----------
+
+    /** Caja negra, partición equivalente: mismas piezas, colocadas en distinto orden. */
+    @Test
+    void equalsSamePiecesAreEqual() {
+        Board first = Board.empty()
+                .withPiece(A1, PieceType.ROOK)
+                .withPiece(C3, PieceType.QUEEN);
+        Board second = Board.empty()
+                .withPiece(C3, PieceType.QUEEN)
+                .withPiece(A1, PieceType.ROOK);
+        assertEquals(first, second);
+    }
 }
