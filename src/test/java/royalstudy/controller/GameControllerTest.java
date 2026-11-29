@@ -259,4 +259,13 @@ class GameControllerTest {
         verify(view).showError("Las pistas están disponibles después de estimar.");
         verify(game, never()).hint();
     }
+
+    // Caso de error: no queda solución desde la posición actual.
+    @Test
+    void hintWithoutSolution() {
+        phase(Game.Phase.PLAYING);
+        when(game.hint()).thenReturn(Optional.empty());
+        run("hint");
+        verify(view).showError("Desde aquí no hay solución. Prueba 'undo' o 'reset'.");
+    }
 }
