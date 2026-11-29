@@ -191,4 +191,12 @@ class PositionTest {
     void parseInvalidTextReturnsEmpty(String text) {
         assertTrue(Position.parse(text).isEmpty());
     }
+
+    // ---------- parse (versión 3: mayúsculas) ----------
+
+    /** Caja negra, partición equivalente: la columna en mayúscula también es válida. */
+    @Test
+    void parseUppercaseColumnIsAccepted() {
+        assertEquals(Optional.of(new Position(1, 1)), Position.parse("B2"));
+    }
 }
