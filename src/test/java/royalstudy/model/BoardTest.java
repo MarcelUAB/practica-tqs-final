@@ -3,6 +3,8 @@ package royalstudy.model;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
 /** Tests del tablero 3x3 inmutable. */
@@ -41,5 +43,15 @@ class BoardTest {
     void isEmptyOutsideBoardViolatesPrecondition() {
         Board board = Board.empty();
         assertThrows(AssertionError.class, () -> board.isEmpty(new Position(0, -1)));
+    }
+
+    // ---------- withPiece (versión 1: colocar una pieza) ----------
+
+    /** Caja negra, partición equivalente: colocar una pieza en una casilla vacía. */
+    @Test
+    void withPiecePlacesPieceOnSquare() {
+        Board board = Board.empty().withPiece(B2, PieceType.KING);
+        assertEquals(PieceType.KING, board.pieceAt(B2));
+        assertFalse(board.isEmpty(B2));
     }
 }
