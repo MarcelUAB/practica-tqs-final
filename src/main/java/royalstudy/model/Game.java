@@ -1,5 +1,7 @@
 package royalstudy.model;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -10,6 +12,10 @@ public final class Game {
     private final Solver solver;
     private Challenge challenge;
     private Phase phase = Phase.FINISHED;
+    private final List<Move> moves = new ArrayList<>();
+    private Board current;
+    private int estimate;
+    private Outcome lastOutcome;
 
     public enum Phase { AWAITING_ESTIMATE, PLAYING, FINISHED }
 
@@ -18,12 +24,18 @@ public final class Game {
     public enum Outcome { PERFECT, SOLVED_NOT_OPTIMAL, FAILED }
 
     public Game(ChallengeSource source, Solver solver) {
+        assert source != null && solver != null : "dependencias nulas";
         this.source = source;
         this.solver = solver;
     }
 
     public void startNewChallenge(Difficulty difficulty) {
+        assert difficulty != null : "dificultad nula";
         challenge = source.generate(difficulty);
+        current = challenge.board();
+        moves.clear();
+        estimate = 0;
+        lastOutcome = null;
         phase = Phase.AWAITING_ESTIMATE;
     }
 
@@ -55,15 +67,15 @@ public final class Game {
     }
 
     public Board getCurrentBoard() {
-        return null; // esqueleto
+        return current;
     }
 
     public List<Move> getMovesPlayed() {
-        return List.of(); // esqueleto
+        return Collections.unmodifiableList(moves);
     }
 
     public int getEstimate() {
-        return 0; // esqueleto
+        return estimate;
     }
 
     public int getMovesLeft() {
@@ -83,6 +95,6 @@ public final class Game {
     }
 
     public Outcome getLastOutcome() {
-        return null; // esqueleto
+        return lastOutcome;
     }
 }
