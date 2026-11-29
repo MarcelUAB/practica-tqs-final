@@ -1,0 +1,81 @@
+package royalstudy.model;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+
+import java.util.List;
+import java.util.Optional;
+import org.junit.jupiter.api.Test;
+
+/** Tests de la partida. Se usan dobles de prueba escritos a mano. */
+class GameTest {
+
+    private static final Position A1 = new Position(0, 0);
+    private static final Position A2 = new Position(1, 0);
+    private static final Position A3 = new Position(2, 0);
+    private static final Position C1 = new Position(0, 2);
+    private static final Position C3 = new Position(2, 2);
+
+    /** Reto de 1 movimiento óptimo: la torre va de A1 a A3. */
+    private static Challenge oneMoveChallenge() {
+        Board board = Board.empty()
+                .withPiece(A1, PieceType.ROOK)
+                .withPiece(C3, PieceType.KING);
+        return new Challenge(board, new PieceOnSquareGoal(PieceType.ROOK, A3),
+                List.of(new Move(A1, A3)));
+    }
+
+    /** Reto de 2 movimientos óptimos: la torre captura al rey en C3. */
+    private static Challenge twoMovesChallenge() {
+        Board board = Board.empty()
+                .withPiece(A1, PieceType.ROOK)
+                .withPiece(C3, PieceType.KING);
+        return new Challenge(board, new PieceOnSquareGoal(PieceType.ROOK, C3),
+                List.of(new Move(A1, C1), new Move(C1, C3)));
+    }
+
+    /** Partida con el reto dado y un solver que nunca encuentra solución. */
+    private static Game gameWith(Challenge challenge) {
+        return new Game(new StubChallengeSource(challenge), new StubSolver(Optional.empty()));
+    }
+
+    /** Partida con el reto iniciado y la estimación ya declarada (fase PLAYING). */
+    private static Game playingGame(Challenge challenge, int estimate) {
+        Game game = gameWith(challenge);
+        game.startNewChallenge(Difficulty.EASY);
+        game.declareEstimate(estimate);
+        return game;
+    }
+
+    /** Juega la torre A1-A2, A2-A1... (nunca cumple el objetivo C3). */
+    private static void shuttle(Game game, int count) {
+        for (int i = 0; i < count; i++) {
+            game.playMove(i % 2 == 0 ? new Move(A1, A2) : new Move(A2, A1));
+        }
+    }
+
+    // ---------- startNewChallenge (versión 1) ----------
+
+    /** Caja negra, partición equivalente: una partida nueva está en fase FINISHED. */
+    @Test
+    void newGameStartsFinished() {
+        assertEquals(Game.Phase.FINISHED, gameWith(oneMoveChallenge()).getPhase());
+    }
+
+    /** Caja negra, partición equivalente: tras iniciar un reto se espera la estimación. */
+    @Test
+    void startNewChallengeWaitsForEstimate() {
+        Game game = gameWith(oneMoveChallenge());
+        game.startNewChallenge(Difficulty.EASY);
+        assertEquals(Game.Phase.AWAITING_ESTIMATE, game.getPhase());
+    }
+
+    /** Caja negra, partición equivalente: el reto de la partida es el de la fuente. */
+    @Test
+    void startNewChallengeUsesChallengeFromSource() {
+        Challenge challenge = oneMoveChallenge();
+        Game game = gameWith(challenge);
+        game.startNewChallenge(Difficulty.EASY);
+        assertSame(challenge, game.getChallenge());
+    }
+}
