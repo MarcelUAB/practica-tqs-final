@@ -1,6 +1,7 @@
 package royalstudy.controller;
 
 import java.util.Locale;
+import java.util.Optional;
 import royalstudy.model.Difficulty;
 import royalstudy.model.Game;
 import royalstudy.view.GameView;
@@ -52,7 +53,12 @@ public final class GameController {
 
     private void newChallenge(String[] parts) {
         if (parts.length > 1) {
-            difficulty = Difficulty.parse(parts[1]).orElseThrow();
+            Optional<Difficulty> parsed = Difficulty.parse(parts[1]);
+            if (parsed.isEmpty()) {
+                view.showError("Dificultad desconocida. Usa f (fácil), m (medio) o d (difícil).");
+                return;
+            }
+            difficulty = parsed.get();
         }
         view.showMessage("Generando reto (" + difficulty.label() + ")...");
         game.startNewChallenge(difficulty);
