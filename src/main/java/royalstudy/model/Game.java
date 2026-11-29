@@ -51,6 +51,8 @@ public final class Game {
     }
 
     public MoveResult playMove(Move move) {
+        assert move != null : "movimiento nulo";
+        requirePhase(Phase.PLAYING);
         if (!MoveRules.isLegal(current, move)) {
             return MoveResult.ILLEGAL;
         }
@@ -61,9 +63,17 @@ public final class Game {
             phase = Phase.FINISHED;
             return MoveResult.GOAL_REACHED;
         }
+        if (moves.size() >= estimate) {
+            phase = Phase.FINISHED;
+            return MoveResult.OUT_OF_MOVES;
+        }
         return MoveResult.OK;
     }
-
+    private void requirePhase(Phase expected) {
+        if (phase != expected) {
+            throw new IllegalStateException("Acción no válida en la fase " + phase);
+        }
+    }
     public boolean undo() {
         return false; // esqueleto
     }
