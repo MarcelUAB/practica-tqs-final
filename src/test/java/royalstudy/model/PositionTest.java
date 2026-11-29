@@ -94,4 +94,13 @@ class PositionTest {
         assertEquals(new Position(3, 3), outside);
         assertFalse(outside.isInside());
     }
+
+    // ---------- index (versión 1: primera fila) ----------
+
+    /** Caja negra, partición equivalente + valor límite: primera fila, índice = columna. */
+    @Test
+    void indexFirstRowEqualsColumn() {
+        assertEquals(0, new Position(0, 0).index());
+        assertEquals(2, new Position(0, 2).index());
+    }
 }
