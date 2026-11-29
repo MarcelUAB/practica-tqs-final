@@ -67,7 +67,21 @@ public final class GameController {
     }
 
     private void declareEstimate(String[] parts) {
-        game.declareEstimate(Integer.parseInt(parts[1]));
-        view.render(game);
+        if (game.getPhase() != Game.Phase.AWAITING_ESTIMATE) {
+            view.showError("Ya has estimado este reto. Usa 'new' para uno nuevo.");
+            return;
+        }
+        if (parts.length < 2) {
+            view.showError("Indica el número: est 3");
+            return;
+        }
+        try {
+            game.declareEstimate(Integer.parseInt(parts[1]));
+            view.render(game);
+        } catch (NumberFormatException e) {
+            view.showError("'" + parts[1] + "' no es un número.");
+        } catch (IllegalArgumentException e) {
+            view.showError(e.getMessage());
+        }
     }
 }
