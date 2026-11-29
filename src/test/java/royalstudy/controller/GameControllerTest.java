@@ -1,6 +1,7 @@
 package royalstudy.controller;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -9,6 +10,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.InOrder;
 import org.mockito.stubbing.OngoingStubbing;
 import royalstudy.model.Difficulty;
@@ -45,5 +48,23 @@ class GameControllerTest {
         order.verify(game).startNewChallenge(Difficulty.EASY);
         order.verify(view).render(game);
         order.verify(view).showGoodbye();
+    }
+
+    // Valor límite: entrada agotada (null) termina el bucle.
+    @Test
+    void nullInputEndsLoop() {
+        run("", "xyz");
+        verify(view, times(3)).readInput("> ");
+        verify(view).showError(anyString());
+        verify(view).showGoodbye();
+    }
+
+    // Data driven: los tres alias de salida no leen más líneas.
+    @ParameterizedTest
+    @ValueSource(strings = {"quit", "q", "salir"})
+    void quitAliases(String command) {
+        run(command, "help");
+        verify(view).readInput("> ");
+        verify(view).showGoodbye();
     }
 }
