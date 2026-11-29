@@ -67,4 +67,13 @@ class GameControllerTest {
         verify(view).readInput("> ");
         verify(view).showGoodbye();
     }
+
+    // help se muestra al arrancar y otra vez al pedirla.
+    @ParameterizedTest
+    @ValueSource(strings = {"help", "h", "ayuda"})
+    void helpAliases(String command) {
+        run(command);
+        verify(view, times(2)).showHelp();
+        verify(view, never()).showError(anyString());
+    }
 }
