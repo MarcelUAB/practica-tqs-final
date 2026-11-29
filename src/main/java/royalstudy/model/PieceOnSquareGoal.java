@@ -1,0 +1,15 @@
+package royalstudy.model;
+
+/** Objetivo: que una pieza concreta termine en una casilla concreta. */
+public record PieceOnSquareGoal(PieceType type, Position target) implements Goal {
+
+    @Override
+    public boolean isSatisfied(Board board) {
+        return board.pieceAt(target) != null;
+    }
+
+    @Override
+    public String describe() {
+        return "";
+    }
+}
