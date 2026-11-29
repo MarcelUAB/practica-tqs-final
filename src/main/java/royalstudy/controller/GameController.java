@@ -4,6 +4,8 @@ import java.util.Locale;
 import java.util.Optional;
 import royalstudy.model.Difficulty;
 import royalstudy.model.Game;
+import royalstudy.model.Move;
+import royalstudy.model.Position;
 import royalstudy.view.GameView;
 
 /** Interpreta lo que escribe el usuario, actúa sobre el modelo y pide a la vista que muestre. */
@@ -47,7 +49,7 @@ public final class GameController {
             case "help", "h", "ayuda" -> view.showHelp();
             case "new", "n", "nuevo" -> newChallenge(parts);
             case "est", "e" -> declareEstimate(parts);
-            default -> view.showError("Comando no reconocido. Escribe 'help' para ver la ayuda.");
+            default -> tryMove(parts);
         }
         return true;
     }
@@ -83,5 +85,17 @@ public final class GameController {
         } catch (IllegalArgumentException e) {
             view.showError(e.getMessage());
         }
+    }
+
+    private void tryMove(String[] parts) {
+        // Acepta "a1 c2", "a1-c2" y "a1c2".
+        String text = String.join("", parts).replace("-", "");
+        if (text.length() != 4) {
+            view.showError("Comando no reconocido. Escribe 'help' para ver la ayuda.");
+            return;
+        }
+        Position from = Position.parse(text.substring(0, 2)).orElseThrow();
+        Position to = Position.parse(text.substring(2, 4)).orElseThrow();
+        game.playMove(new Move(from, to));
     }
 }
