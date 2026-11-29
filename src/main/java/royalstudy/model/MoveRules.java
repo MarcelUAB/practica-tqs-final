@@ -18,6 +18,11 @@ public final class MoveRules {
     private MoveRules() {
     }
 
+    public static List<Move> legalMoves(Board board) {
+        Position first = board.pieces().keySet().iterator().next();
+        return legalMovesFrom(board, first);
+    }
+
     /** Movimientos posibles de la pieza situada en una casilla. */
     public static List<Move> legalMovesFrom(Board board, Position from) {
         PieceType type = board.pieceAt(from);
