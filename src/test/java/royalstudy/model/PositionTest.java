@@ -2,6 +2,7 @@ package royalstudy.model;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 //Tests de la casilla del tablero
 class PositionTest {
@@ -55,4 +56,19 @@ class PositionTest {
         assertFalse(new Position(3, 2).isInside());
         assertFalse(new Position(2, 3).isInside());
     }
+
+    //offset (v1: solo desplazamientos de fila)
+
+    /** Caja negra, partición equivalente: desplazamiento positivo de fila. */
+    @Test
+    void offsetPositiveRowDeltaMovesRow() {
+        assertEquals(new Position(2, 1), new Position(1, 1).offset(1, 0));
+    }
+
+    /** Caja negra, partición equivalente: desplazamiento negativo de fila. */
+    @Test
+    void offsetNegativeRowDeltaMovesRow() {
+        assertEquals(new Position(0, 1), new Position(1, 1).offset(-1, 0));
+    }
+
 }
