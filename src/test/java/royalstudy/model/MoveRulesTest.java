@@ -86,4 +86,11 @@ class MoveRulesTest {
         Board blocked = with(PieceType.BISHOP, A1).withPiece(B2, PieceType.KING);
         assertEquals(Set.of("b2"), targets(blocked, A1));
     }
+
+    // Dama: une los movimientos de torre y alfil.
+    @Test
+    void queenCombinesRookAndBishop() {
+        assertEquals(Set.of("a2", "a3", "b1", "c1", "b2", "c3"),
+                targets(with(PieceType.QUEEN, A1), A1));
+    }
 }
