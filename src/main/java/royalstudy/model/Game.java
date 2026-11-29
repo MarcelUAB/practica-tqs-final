@@ -51,7 +51,9 @@ public final class Game {
     }
 
     public MoveResult playMove(Move move) {
-        return null; // esqueleto
+        current = current.apply(move);
+        moves.add(move);
+        return MoveResult.OK; // v1: solo la jugada normal
     }
 
     public boolean undo() {
