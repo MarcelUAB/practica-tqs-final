@@ -97,7 +97,8 @@ public final class Game {
     }
 
     public boolean giveUp() {
-        return false; // esqueleto
+        finish(false);
+        return true;
     }
 
     public Optional<Move> hint() {
