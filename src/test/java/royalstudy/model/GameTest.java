@@ -425,4 +425,17 @@ class GameTest {
         assertFalse(game.resetAttempt());
         assertEquals(1, game.getMovesPlayed().size());
     }
+
+    // ---------- giveUp (versión 1) ----------
+
+    /** Caja negra: rendirse durante la partida cuenta una ronda fallida. */
+    @Test
+    void giveUpWhilePlayingFailsTheRound() {
+        Game game = playingGame(oneMoveChallenge(), 2);
+        assertTrue(game.giveUp());
+        assertEquals(Game.Phase.FINISHED, game.getPhase());
+        assertEquals(Game.Outcome.FAILED, game.getLastOutcome());
+        assertEquals(1, game.getRounds());
+        assertEquals(0, game.getScore());
+    }
 }
