@@ -391,4 +391,19 @@ class GameTest {
         assertEquals(PieceType.ROOK, game.getCurrentBoard().pieceAt(A2));
         assertEquals(5, game.getMovesPlayed().size());
     }
+
+    // ---------- resetAttempt (versión 1) ----------
+
+    /** Caja negra: tras varias jugadas vuelve al tablero inicial y conserva la estimación. */
+    @Test
+    void resetAttemptRestoresInitialBoardKeepingEstimate() {
+        Challenge challenge = twoMovesChallenge();
+        Game game = playingGame(challenge, 5);
+        shuttle(game, 3);
+        assertTrue(game.resetAttempt());
+        assertEquals(challenge.board(), game.getCurrentBoard());
+        assertTrue(game.getMovesPlayed().isEmpty());
+        assertEquals(5, game.getEstimate());
+        assertEquals(Game.Phase.PLAYING, game.getPhase());
+    }
 }
