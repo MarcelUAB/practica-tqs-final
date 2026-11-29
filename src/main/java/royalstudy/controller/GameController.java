@@ -141,6 +141,8 @@ public final class GameController {
             view.showError("Las pistas están disponibles después de estimar.");
             return;
         }
-        game.hint().ifPresent(move -> view.showMessage("Pista: " + move));
+        game.hint().ifPresentOrElse(
+                move -> view.showMessage("Pista: " + move),
+                () -> view.showError("Desde aquí no hay solución. Prueba 'undo' o 'reset'."));
     }
 }
