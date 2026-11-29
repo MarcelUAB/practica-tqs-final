@@ -357,4 +357,38 @@ class GameTest {
         assertFalse(game.undo());
         assertEquals(1, game.getMovesPlayed().size());
     }
+
+    // ---------- undo (versión 3: reproducción de las jugadas restantes) ----------
+
+    /** Loop testing, 1 iteración: al deshacer la 2.ª jugada se reproduce la 1.ª. */
+    @Test
+    void undoSecondMoveReplaysOneMove() {
+        Game game = playingGame(twoMovesChallenge(), 5);
+        shuttle(game, 2);
+        assertTrue(game.undo());
+        assertEquals(PieceType.ROOK, game.getCurrentBoard().pieceAt(A2));
+        assertEquals(1, game.getMovesPlayed().size());
+    }
+
+    /** Loop testing, 2 iteraciones: al deshacer la 3.ª jugada se reproducen 2. */
+    @Test
+    void undoThirdMoveReplaysTwoMoves() {
+        Game game = playingGame(twoMovesChallenge(), 5);
+        game.playMove(new Move(A1, A2));
+        game.playMove(new Move(A2, A3));
+        game.playMove(new Move(A3, A2));
+        assertTrue(game.undo());
+        assertEquals(PieceType.ROOK, game.getCurrentBoard().pieceAt(A3));
+        assertEquals(2, game.getMovesPlayed().size());
+    }
+
+    /** Loop testing, n iteraciones (n = 5): al deshacer la 6.ª jugada se reproducen 5. */
+    @Test
+    void undoSixthMoveReplaysFiveMoves() {
+        Game game = playingGame(twoMovesChallenge(), 10);
+        shuttle(game, 6);
+        assertTrue(game.undo());
+        assertEquals(PieceType.ROOK, game.getCurrentBoard().pieceAt(A2));
+        assertEquals(5, game.getMovesPlayed().size());
+    }
 }
