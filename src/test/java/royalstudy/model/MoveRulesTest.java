@@ -29,4 +29,12 @@ class MoveRulesTest {
     void emptySquareHasNoMoves() {
         assertEquals(List.of(), MoveRules.legalMovesFrom(Board.empty(), A1));
     }
+
+    // Rey en el centro: las 8 casillas, aunque haya una pieza que capturar.
+    @Test
+    void kingInCentreHasEightMoves() {
+        Board board = with(PieceType.KING, B2).withPiece(A1, PieceType.ROOK);
+        assertEquals(8, targets(board, B2).size());
+        assertTrue(targets(board, B2).contains("a1"));
+    }
 }
