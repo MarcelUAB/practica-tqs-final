@@ -223,4 +223,20 @@ class GameControllerTest {
         run("undo");
         verify(view).showError("No hay nada que deshacer.");
     }
+
+    // Caso correcto.
+    @Test
+    void reset() {
+        when(game.resetAttempt()).thenReturn(true);
+        run("reset", "r");
+        verify(game, times(2)).resetAttempt();
+        verify(view, times(3)).render(game);
+    }
+
+    // Caso de error.
+    @Test
+    void resetNotAllowed() {
+        run("reset");
+        verify(view).showError("Solo puedes reiniciar mientras juegas (después de estimar).");
+    }
 }
