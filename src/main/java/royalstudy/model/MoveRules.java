@@ -38,6 +38,10 @@ public final class MoveRules {
         return moves;
     }
 
+    public static boolean isLegal(Board board, Move move) {
+        return !board.isEmpty(move.from());
+    }
+
     /** Rey y caballo: saltos fijos; no les afectan las piezas intermedias. */
     private static void addSteps(Position from, int[][] deltas, List<Move> out) {
         for (int[] d : deltas) {
