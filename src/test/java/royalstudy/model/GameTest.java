@@ -1,11 +1,10 @@
 package royalstudy.model;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
-
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /** Tests de la partida. Se usan dobles de prueba escritos a mano. */
 class GameTest {
@@ -77,5 +76,45 @@ class GameTest {
         Game game = gameWith(challenge);
         game.startNewChallenge(Difficulty.EASY);
         assertSame(challenge, game.getChallenge());
+    }
+
+    // ---------- startNewChallenge (versión 2: estado inicial y contrato) ----------
+
+    /** Caja negra: se pide a la fuente (doble a mano) la dificultad indicada. */
+    @Test
+    void startNewChallengeRequestsGivenDifficulty() {
+        StubChallengeSource source = new StubChallengeSource(oneMoveChallenge());
+        Game game = new Game(source, new StubSolver(Optional.empty()));
+        game.startNewChallenge(Difficulty.HARD);
+        assertEquals(1, source.calls());
+        assertEquals(Difficulty.HARD, source.lastDifficulty());
+    }
+
+    /** Caja negra: el tablero actual es el inicial del reto, sin jugadas ni estimación. */
+    @Test
+    void startNewChallengeSetsInitialStateOfRound() {
+        Challenge challenge = oneMoveChallenge();
+        Game game = gameWith(challenge);
+        game.startNewChallenge(Difficulty.EASY);
+        assertEquals(challenge.board(), game.getCurrentBoard());
+        assertTrue(game.getMovesPlayed().isEmpty());
+        assertEquals(0, game.getEstimate());
+        assertNull(game.getLastOutcome());
+    }
+
+    /** Contrato, precondición: la dificultad no puede ser nula. */
+    @Test
+    void startNewChallengeNullDifficultyViolatesPrecondition() {
+        Game game = gameWith(oneMoveChallenge());
+        assertThrows(AssertionError.class, () -> game.startNewChallenge(null));
+    }
+
+    /** Contrato, precondición: el constructor exige fuente de retos y solver. */
+    @Test
+    void constructorNullDependenciesViolatePrecondition() {
+        StubSolver solver = new StubSolver(Optional.empty());
+        StubChallengeSource source = new StubChallengeSource(oneMoveChallenge());
+        assertThrows(AssertionError.class, () -> new Game(null, solver));
+        assertThrows(AssertionError.class, () -> new Game(source, null));
     }
 }
