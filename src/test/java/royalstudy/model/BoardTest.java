@@ -164,4 +164,13 @@ class BoardTest {
     void findOnEmptyBoardReturnsEmpty() {
         assertTrue(Board.empty().find(PieceType.KING).isEmpty());
     }
+
+    // ---------- find (versión 3: contrato) ----------
+
+    /** Contrato, precondición: el tipo de pieza buscado no puede ser nulo. */
+    @Test
+    void findNullTypeViolatesPrecondition() {
+        Board board = Board.empty();
+        assertThrows(AssertionError.class, () -> board.find(null));
+    }
 }
