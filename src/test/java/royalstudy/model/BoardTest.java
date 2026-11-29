@@ -202,4 +202,14 @@ class BoardTest {
         assertEquals(List.of(A1, C3), List.copyOf(board.pieces().keySet()));
         assertEquals(2, board.pieces().size());
     }
+
+    // ---------- apply (versión 1: mover a casilla vacía) ----------
+
+    /** Caja negra, partición equivalente: mover una pieza a una casilla vacía. */
+    @Test
+    void applyMovesPieceToEmptySquare() {
+        Board board = Board.empty().withPiece(A1, PieceType.ROOK);
+        Board after = board.apply(new Move(A1, A3));
+        assertEquals(PieceType.ROOK, after.pieceAt(A3));
+    }
 }
