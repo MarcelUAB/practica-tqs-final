@@ -1,7 +1,9 @@
 package royalstudy.controller;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -109,5 +111,33 @@ class GameControllerTest {
         run("est 3");
         verify(game).declareEstimate(3);
         verify(view, times(2)).render(game);
+    }
+
+    // Error 1: ya se había estimado.
+    @Test
+    void estimateTwice() {
+        phase(Game.Phase.PLAYING);
+        run("est 3");
+        verify(view).showError("Ya has estimado este reto. Usa 'new' para uno nuevo.");
+        verify(game, never()).declareEstimate(anyInt());
+    }
+
+    // Errores 2 y 3: falta el número o no es un número.
+    @Test
+    void estimateWithoutNumber() {
+        phase(Game.Phase.AWAITING_ESTIMATE);
+        run("est", "est dos");
+        verify(view).showError("Indica el número: est 3");
+        verify(view).showError("'dos' no es un número.");
+        verify(game, never()).declareEstimate(anyInt());
+    }
+
+    // Error 4, valor límite 0: el modelo lo rechaza y se muestra su mensaje.
+    @Test
+    void estimateRejectedByModel() {
+        phase(Game.Phase.AWAITING_ESTIMATE);
+        doThrow(new IllegalArgumentException("minimo 1")).when(game).declareEstimate(0);
+        run("est 0");
+        verify(view).showError("minimo 1");
     }
 }
