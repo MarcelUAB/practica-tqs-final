@@ -117,4 +117,22 @@ class GameTest {
         assertThrows(AssertionError.class, () -> new Game(null, solver));
         assertThrows(AssertionError.class, () -> new Game(source, null));
     }
+
+    // ---------- declareEstimate (versión 1) ----------
+
+    /** Caja negra, partición equivalente: una estimación válida pasa a la fase PLAYING. */
+    @Test
+    void declareEstimateValidMovesToPlaying() {
+        Game game = gameWith(oneMoveChallenge());
+        game.startNewChallenge(Difficulty.EASY);
+        game.declareEstimate(3);
+        assertEquals(Game.Phase.PLAYING, game.getPhase());
+        assertEquals(3, game.getEstimate());
+    }
+
+    /** Caja negra, partición equivalente: sin jugadas, quedan tantas como la estimación. */
+    @Test
+    void declareEstimateSetsMovesLeft() {
+        assertEquals(4, playingGame(oneMoveChallenge(), 4).getMovesLeft());
+    }
 }
