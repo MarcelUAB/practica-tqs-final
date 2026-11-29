@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 /** Tests de MoveRules. */
 class MoveRulesTest {
@@ -49,5 +51,18 @@ class MoveRulesTest {
     void knightJumps() {
         assertEquals(Set.of("b3", "c2"), targets(with(PieceType.KNIGHT, A1), A1));
         assertEquals(Set.of(), targets(with(PieceType.KNIGHT, B2), B2));
+    }
+
+    // Data driven: número de movimientos desde las 9 casillas.
+    @ParameterizedTest
+    @CsvSource({
+        "0, 0, 3, 2", "0, 1, 5, 2", "0, 2, 3, 2",
+        "1, 0, 5, 2", "1, 1, 8, 0", "1, 2, 5, 2",
+        "2, 0, 3, 2", "2, 1, 5, 2", "2, 2, 3, 2"
+    })
+    void stepPieceMoveCounts(int row, int col, int king, int knight) {
+        Position from = new Position(row, col);
+        assertEquals(king, targets(with(PieceType.KING, from), from).size());
+        assertEquals(knight, targets(with(PieceType.KNIGHT, from), from).size());
     }
 }
