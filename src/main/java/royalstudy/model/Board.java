@@ -58,6 +58,7 @@ public final class Board {
 
     /** Casilla de la pieza dada, si está en el tablero. */
     public Optional<Position> find(PieceType type) {
+        assert type != null : "tipo de pieza null";
         for (int i = 0; i < cells.length; i++) {
             if (cells[i] == type) {
                 return Optional.of(Position.fromIndex(i));
