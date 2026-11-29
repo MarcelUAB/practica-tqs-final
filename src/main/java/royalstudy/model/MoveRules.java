@@ -12,6 +12,7 @@ public final class MoveRules {
     private static final int[][] KNIGHT_JUMPS = {
         {-2, -1}, {-2, 1}, {-1, -2}, {-1, 2}, {1, -2}, {1, 2}, {2, -1}, {2, 1}
     };
+    private static final int[][] ROOK_DIRS = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
 
     private MoveRules() {
     }
@@ -24,6 +25,8 @@ public final class MoveRules {
             addSteps(from, KING_STEPS, moves);
         } else if (type == PieceType.KNIGHT) {
             addSteps(from, KNIGHT_JUMPS, moves);
+        } else if (type == PieceType.ROOK) {
+            addSlides(board, from, ROOK_DIRS, moves);
         }
         return moves;
     }
@@ -34,6 +37,16 @@ public final class MoveRules {
             Position to = from.offset(d[0], d[1]);
             if (to.isInside()) {
                 out.add(new Move(from, to));
+            }
+        }
+    }
+
+    private static void addSlides(Board board, Position from, int[][] dirs, List<Move> out) {
+        for (int[] d : dirs) {
+            Position to = from.offset(d[0], d[1]);
+            while (to.isInside()) {
+                out.add(new Move(from, to));
+                to = to.offset(d[0], d[1]);
             }
         }
     }
