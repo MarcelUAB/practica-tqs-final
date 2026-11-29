@@ -90,4 +90,9 @@ public final class Board {
         }
         return map;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof Board; // v1: cualquier tablero es igual
+    }
 }
