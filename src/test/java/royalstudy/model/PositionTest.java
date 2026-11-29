@@ -71,4 +71,27 @@ class PositionTest {
         assertEquals(new Position(0, 1), new Position(1, 1).offset(-1, 0));
     }
 
+
+    // ---------- offset (versión 2: columna, nulo y fuera del tablero) ----------
+
+    /** Caja negra, partición equivalente: desplazamiento de columna (+1 y -1). */
+    @Test
+    void offsetColumnDeltaMovesColumn() {
+        assertEquals(new Position(1, 2), new Position(1, 1).offset(0, 1));
+        assertEquals(new Position(1, 0), new Position(1, 1).offset(0, -1));
+    }
+
+    /** Caja negra, partición equivalente: desplazamiento nulo. */
+    @Test
+    void offsetZeroDeltaReturnsSameSquare() {
+        assertEquals(new Position(1, 1), new Position(1, 1).offset(0, 0));
+    }
+
+    /** Caja negra, valor frontera: el resultado fuera del tablero no se recorta. */
+    @Test
+    void offsetResultOutsideBoardIsNotClamped() {
+        Position outside = new Position(2, 2).offset(1, 1);
+        assertEquals(new Position(3, 3), outside);
+        assertFalse(outside.isInside());
+    }
 }
