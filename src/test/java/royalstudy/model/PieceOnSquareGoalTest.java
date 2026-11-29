@@ -34,4 +34,11 @@ class PieceOnSquareGoalTest {
     void describeKnight() {
         assertEquals("Coloca la pieza Caballo (N) en la casilla c3", goal.describe());
     }
+
+    // describe: otra pieza y otra casilla (esquina a1).
+    @Test
+    void describeRook() {
+        assertEquals("Coloca la pieza Torre (R) en la casilla a1",
+                new PieceOnSquareGoal(PieceType.ROOK, new Position(0, 0)).describe());
+    }
 }
