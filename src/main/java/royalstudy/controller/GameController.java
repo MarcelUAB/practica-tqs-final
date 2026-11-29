@@ -148,8 +148,11 @@ public final class GameController {
     }
 
     private void giveUp() {
-        game.giveUp();
-        view.render(game);
-        view.showOutcome(game);
+        if (game.giveUp()) {
+            view.render(game);
+            view.showOutcome(game);
+        } else {
+            view.showError("No hay ronda en curso.");
+        }
     }
 }
