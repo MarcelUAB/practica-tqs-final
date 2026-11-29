@@ -1,0 +1,24 @@
+package royalstudy.model;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+/** Tests de PieceCountGoal. */
+class PieceCountGoalTest {
+    // Tablero con n piezas distintas en las primeras casillas.
+    private static Board boardWith(int n) {
+        Board board = Board.empty();
+        for (int i = 0; i < n; i++) {
+            board = board.withPiece(Position.fromIndex(i), PieceType.values()[i]);
+        }
+        return board;
+    }
+
+    // isSatisfied: objetivo 1; caso que cumple y caso con una pieza de más.
+    @Test
+    void goalOfOnePiece() {
+        assertTrue(new PieceCountGoal(1).isSatisfied(boardWith(1)));
+        assertFalse(new PieceCountGoal(1).isSatisfied(boardWith(2)));
+    }
+}
