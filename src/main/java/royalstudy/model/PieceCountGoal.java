@@ -5,6 +5,6 @@ public record PieceCountGoal(int remaining) implements Goal {
 
     @Override
     public boolean isSatisfied(Board board) {
-        return board.pieceCount() == 1;
+        return board.pieceCount() == remaining;
     }
 }
