@@ -46,6 +46,7 @@ public final class GameController {
             }
             case "help", "h", "ayuda" -> view.showHelp();
             case "new", "n", "nuevo" -> newChallenge(parts);
+            case "est", "e" -> declareEstimate(parts);
             default -> view.showError("Comando no reconocido. Escribe 'help' para ver la ayuda.");
         }
         return true;
@@ -62,6 +63,11 @@ public final class GameController {
         }
         view.showMessage("Generando reto (" + difficulty.label() + ")...");
         game.startNewChallenge(difficulty);
+        view.render(game);
+    }
+
+    private void declareEstimate(String[] parts) {
+        game.declareEstimate(Integer.parseInt(parts[1]));
         view.render(game);
     }
 }
