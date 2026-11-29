@@ -12,6 +12,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -238,5 +239,24 @@ class GameControllerTest {
     void resetNotAllowed() {
         run("reset");
         verify(view).showError("Solo puedes reiniciar mientras juegas (después de estimar).");
+    }
+
+    // Caso correcto.
+    @Test
+    void hint() {
+        phase(Game.Phase.PLAYING);
+        Move move = new Move(new Position(0, 0), new Position(1, 1));
+        when(game.hint()).thenReturn(Optional.of(move));
+        run("hint");
+        verify(view).showMessage("Pista: a1-b2");
+    }
+
+    // Caso de error: fuera de la fase de juego no se consulta el modelo.
+    @Test
+    void hintInWrongPhase() {
+        phase(Game.Phase.AWAITING_ESTIMATE);
+        run("pista");
+        verify(view).showError("Las pistas están disponibles después de estimar.");
+        verify(game, never()).hint();
     }
 }
