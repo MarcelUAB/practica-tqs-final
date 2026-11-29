@@ -11,6 +11,7 @@ import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.InOrder;
 import org.mockito.stubbing.OngoingStubbing;
@@ -75,5 +76,21 @@ class GameControllerTest {
         run(command);
         verify(view, times(2)).showHelp();
         verify(view, never()).showError(anyString());
+    }
+
+    // Particiones válidas f, m, d.
+    @ParameterizedTest
+    @CsvSource({"new m, MEDIUM", "new d, HARD", "n m, MEDIUM"})
+    void newWithDifficulty(String command, Difficulty expected) {
+        run(command);
+        verify(game).startNewChallenge(expected);
+    }
+
+    // "new f" vuelve a fácil y "new" sin argumento mantiene la última.
+    @Test
+    void newRemembersDifficulty() {
+        run("new d", "new", "nuevo f");
+        verify(game, times(2)).startNewChallenge(Difficulty.HARD);
+        verify(game, times(2)).startNewChallenge(Difficulty.EASY);
     }
 }
