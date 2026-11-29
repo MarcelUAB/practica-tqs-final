@@ -109,4 +109,10 @@ class MoveRulesTest {
         assertFalse(MoveRules.isLegal(board, new Move(A1, B2)));
         assertFalse(MoveRules.isLegal(board, new Move(A1, A1)));
     }
+
+    // Loop testing de legalMoves: 1 vuelta.
+    @Test
+    void legalMovesOfSinglePiece() {
+        assertEquals(3, MoveRules.legalMoves(with(PieceType.KING, A1)).size());
+    }
 }
