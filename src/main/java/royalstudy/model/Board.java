@@ -4,22 +4,25 @@ import java.util.Optional;
 
 /** Estado inmutable del tablero 3x3: cada cambio devuelve un tablero nuevo. */
 public final class Board {
-    private Board() {
+    private final PieceType[] cells;
+
+    private Board(PieceType[] cells) {
+        this.cells = cells;
     }
 
     /** Tablero sin piezas. */
     public static Board empty() {
-        return null; // esqueleto
+        return new Board(new PieceType[Position.SIZE * Position.SIZE]);
     }
 
     /** Pieza de la casilla, o null si está vacía. */
     public PieceType pieceAt(Position p) {
-        return null; // esqueleto
+        return cells[p.index()];
     }
 
     /** Indica si la casilla está vacía. */
     public boolean isEmpty(Position p) {
-        return false; // esqueleto
+        return pieceAt(p) == null;
     }
 
     /** Tablero nuevo con la pieza colocada en la casilla. */
