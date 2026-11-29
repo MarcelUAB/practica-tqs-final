@@ -1,4 +1,4 @@
-package royalstudy.model.view;
+package royalstudy.view;
 
 import royalstudy.model.Game;
 
