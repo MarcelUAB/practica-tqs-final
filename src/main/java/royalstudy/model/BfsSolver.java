@@ -16,6 +16,7 @@ public final class BfsSolver implements Solver {
 
     @Override
     public Optional<List<Move>> solve(Board start, Goal goal) {
+        assert start != null && goal != null : "tablero u objetivo nulo";
         if(goal.isSatisfied(start)) {
             return Optional.of(List.of());
         }
