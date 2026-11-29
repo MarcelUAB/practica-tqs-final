@@ -16,7 +16,8 @@ public final class Game {
     private Board current;
     private int estimate;
     private Outcome lastOutcome;
-
+    private int score;
+    private int rounds;
     public enum Phase { AWAITING_ESTIMATE, PLAYING, FINISHED }
 
     public enum MoveResult { ILLEGAL, OK, GOAL_REACHED, OUT_OF_MOVES }
@@ -60,11 +61,11 @@ public final class Game {
         moves.add(move);
 
         if (challenge.goal().isSatisfied(current)) {
-            phase = Phase.FINISHED;
+            finish(true);
             return MoveResult.GOAL_REACHED;
         }
         if (moves.size() >= estimate) {
-            phase = Phase.FINISHED;
+            finish(false);
             return MoveResult.OUT_OF_MOVES;
         }
         return MoveResult.OK;
@@ -115,11 +116,18 @@ public final class Game {
     }
 
     public int getScore() {
-        return 0; // esqueleto
+        return score;
     }
 
     public int getRounds() {
-        return 0; // esqueleto
+        return rounds;
+    }
+
+    private void finish(boolean solved) {
+        phase = Phase.FINISHED;
+        rounds++;
+        lastOutcome = Outcome.PERFECT; // v1: solo el caso perfecto
+        score++;
     }
 
     public Outcome getLastOutcome() {
