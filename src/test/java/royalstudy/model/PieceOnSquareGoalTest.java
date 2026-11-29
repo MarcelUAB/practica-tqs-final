@@ -1,0 +1,18 @@
+package royalstudy.model;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+/** Tests de PieceOnSquareGoal. */
+class PieceOnSquareGoalTest {
+    private final Position target = new Position(2, 2); // c3
+    private final PieceOnSquareGoal goal = new PieceOnSquareGoal(PieceType.KNIGHT, target);
+
+    // isSatisfied: pieza pedida en el destino, y destino vacío.
+    @Test
+    void expectedPieceOrEmptyTarget() {
+        assertTrue(goal.isSatisfied(Board.empty().withPiece(target, PieceType.KNIGHT)));
+        assertFalse(goal.isSatisfied(Board.empty()));
+    }
+}
