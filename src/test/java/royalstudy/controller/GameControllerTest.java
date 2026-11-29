@@ -207,4 +207,20 @@ class GameControllerTest {
         verify(view, times(2)).render(game);
         verify(view).showOutcome(game);
     }
+
+    // Caso correcto: redibuja.
+    @Test
+    void undo() {
+        when(game.undo()).thenReturn(true);
+        run("undo", "u");
+        verify(game, times(2)).undo();
+        verify(view, times(3)).render(game);
+    }
+
+    // Caso de error.
+    @Test
+    void undoNothing() {
+        run("undo");
+        verify(view).showError("No hay nada que deshacer.");
+    }
 }
