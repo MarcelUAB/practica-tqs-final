@@ -52,6 +52,7 @@ public final class GameController {
             case "undo", "u" -> undo();
             case "reset", "r" -> reset();
             case "hint", "pista" -> hint();
+            case "giveup", "g", "rendirse" -> giveUp();
             default -> tryMove(parts);
         }
         return true;
@@ -144,5 +145,11 @@ public final class GameController {
         game.hint().ifPresentOrElse(
                 move -> view.showMessage("Pista: " + move),
                 () -> view.showError("Desde aquí no hay solución. Prueba 'undo' o 'reset'."));
+    }
+
+    private void giveUp() {
+        game.giveUp();
+        view.render(game);
+        view.showOutcome(game);
     }
 }
