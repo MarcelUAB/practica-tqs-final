@@ -205,4 +205,32 @@ class GameTest {
         assertTrue(game.getMovesPlayed().isEmpty());
         assertEquals(0, game.getEstimate());
     }
+
+    // ---------- playMove (versión 2: jugada ilegal y objetivo alcanzado) ----------
+
+    /** Path coverage, camino 1: jugada ilegal devuelve ILLEGAL y no cambia el estado. */
+    @Test
+    void playMoveIllegalReturnsIllegalAndKeepsState() {
+        Game game = playingGame(twoMovesChallenge(), 3);
+        Board before = game.getCurrentBoard();
+        assertEquals(Game.MoveResult.ILLEGAL, game.playMove(new Move(A1, C3)));
+        assertEquals(before, game.getCurrentBoard());
+        assertTrue(game.getMovesPlayed().isEmpty());
+        assertEquals(Game.Phase.PLAYING, game.getPhase());
+    }
+
+    /** Caja negra, partición equivalente: mover desde una casilla vacía es ilegal. */
+    @Test
+    void playMoveFromEmptySquareReturnsIllegal() {
+        Game game = playingGame(twoMovesChallenge(), 3);
+        assertEquals(Game.MoveResult.ILLEGAL, game.playMove(new Move(A2, A3)));
+    }
+
+    /** Path coverage, camino 2: la jugada cumple el objetivo, GOAL_REACHED y fin de ronda. */
+    @Test
+    void playMoveReachingGoalReturnsGoalReached() {
+        Game game = playingGame(oneMoveChallenge(), 3);
+        assertEquals(Game.MoveResult.GOAL_REACHED, game.playMove(new Move(A1, A3)));
+        assertEquals(Game.Phase.FINISHED, game.getPhase());
+    }
 }
