@@ -11,6 +11,11 @@ public final class BfsSolver implements Solver {
         if(goal.isSatisfied(start)) {
             return Optional.of(List.of());
         }
+        for(Move move : MoveRules.legalMoves(start)) {
+            if(goal.isSatisfied(start.apply(move))) {
+                return Optional.of(List.of(move)); //v3: solo busca a 1 movimiento
+            }
+        }
         return Optional.empty();
     }
 }
