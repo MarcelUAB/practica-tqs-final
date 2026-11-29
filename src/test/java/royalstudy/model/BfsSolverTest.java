@@ -56,4 +56,13 @@ class BfsSolverTest {
         Goal goal = new PieceOnSquareGoal(PieceType.QUEEN, A1);
         assertTrue(solver.solve(rookAndKing(), goal).isEmpty());
     }
+
+    // ---------- solve (versión 3: objetivo a un movimiento) ----------
+
+    /** Caja negra, partición equivalente: objetivo a 1 movimiento (la torre sube a A3). */
+    @Test
+    void solveOneMoveGoalReturnsThatMove() {
+        Goal goal = new PieceOnSquareGoal(PieceType.ROOK, A3);
+        assertEquals(Optional.of(List.of(new Move(A1, A3))), solver.solve(rookAndKing(), goal));
+    }
 }
