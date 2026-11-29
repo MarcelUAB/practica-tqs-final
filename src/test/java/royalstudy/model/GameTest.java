@@ -481,4 +481,42 @@ class GameTest {
         assertEquals(challenge.board(), solver.lastBoard());
         assertSame(challenge.goal(), solver.lastGoal());
     }
+
+    // ---------- hint (versión 2: sin pista, posición actual y estado) ----------
+
+    /** Caja negra, partición equivalente: si el solver no encuentra solución, no hay pista. */
+    @Test
+    void hintWithoutSolutionReturnsEmpty() {
+        assertTrue(playingGame(twoMovesChallenge(), 3).hint().isEmpty());
+    }
+
+    /** Caja negra, valor límite: una solución vacía (ya resuelto) tampoco da pista. */
+    @Test
+    void hintWithEmptySolutionReturnsEmpty() {
+        StubSolver solver = new StubSolver(Optional.of(List.of()));
+        Game game = new Game(new StubChallengeSource(twoMovesChallenge()), solver);
+        game.startNewChallenge(Difficulty.EASY);
+        game.declareEstimate(3);
+        assertTrue(game.hint().isEmpty());
+    }
+
+    /** Caja negra: la pista se calcula desde la posición actual, no desde la inicial. */
+    @Test
+    void hintSolvesFromCurrentBoard() {
+        StubSolver solver = new StubSolver(Optional.of(List.of(new Move(C1, C3))));
+        Game game = new Game(new StubChallengeSource(twoMovesChallenge()), solver);
+        game.startNewChallenge(Difficulty.EASY);
+        game.declareEstimate(3);
+        game.playMove(new Move(A1, C1));
+        game.hint();
+        assertEquals(game.getCurrentBoard(), solver.lastBoard());
+    }
+
+    /** Caja negra, partición equivalente: fuera de la fase PLAYING no hay pistas. */
+    @Test
+    void hintOutsidePlayingPhaseIsRejected() {
+        Game game = gameWith(twoMovesChallenge());
+        game.startNewChallenge(Difficulty.EASY);
+        assertThrows(IllegalStateException.class, game::hint);
+    }
 }
