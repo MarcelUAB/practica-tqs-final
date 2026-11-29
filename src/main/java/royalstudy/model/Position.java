@@ -19,7 +19,7 @@ public record Position(int row, int col) {
     }
 
     public static Position fromIndex(int index) {
-        return new Position(0, index); // v1: solo válido para la fila 0
+        return new Position(index / SIZE, index % SIZE);
     }
 
     public static Optional<Position> parse(String text) {
