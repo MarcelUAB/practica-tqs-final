@@ -1,11 +1,10 @@
 package royalstudy.model;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /** Tests del solver por búsqueda en anchura. */
 class BfsSolverTest {
@@ -87,5 +86,21 @@ class BfsSolverTest {
         List<Move> path = solver.solve(board, new PieceCountGoal(1)).orElseThrow();
         assertEquals(2, path.size());
         assertEquals(1, play(board, path).pieceCount());
+    }
+
+    // ---------- solve (versión 5: programación por contrato) ----------
+
+    /** Contrato, precondición: el tablero inicial no puede ser nulo. */
+    @Test
+    void solveNullBoardViolatesPrecondition() {
+        Goal goal = new PieceCountGoal(1);
+        assertThrows(AssertionError.class, () -> solver.solve(null, goal));
+    }
+
+    /** Contrato, precondición: el objetivo no puede ser nulo. */
+    @Test
+    void solveNullGoalViolatesPrecondition() {
+        Board board = rookAndKing();
+        assertThrows(AssertionError.class, () -> solver.solve(board, null));
     }
 }
