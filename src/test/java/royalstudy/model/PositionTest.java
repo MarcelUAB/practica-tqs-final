@@ -199,4 +199,13 @@ class PositionTest {
     void parseUppercaseColumnIsAccepted() {
         assertEquals(Optional.of(new Position(1, 1)), Position.parse("B2"));
     }
+
+    // ---------- toString ----------
+
+    /** Caja negra, partición equivalente: letra de columna y número de fila. */
+    @Test
+    void toStringShowsColumnLetterAndRowNumber() {
+        assertEquals("a1", new Position(0, 0).toString());
+        assertEquals("c2", new Position(1, 2).toString());
+    }
 }
