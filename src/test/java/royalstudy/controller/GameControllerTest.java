@@ -268,4 +268,13 @@ class GameControllerTest {
         run("hint");
         verify(view).showError("Desde aquí no hay solución. Prueba 'undo' o 'reset'.");
     }
+
+    // Caso correcto: muestra el resultado.
+    @ParameterizedTest
+    @ValueSource(strings = {"giveup", "g", "rendirse"})
+    void giveUp(String command) {
+        when(game.giveUp()).thenReturn(true);
+        run(command);
+        verify(view).showOutcome(game);
+    }
 }
