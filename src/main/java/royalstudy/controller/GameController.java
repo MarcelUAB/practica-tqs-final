@@ -94,8 +94,18 @@ public final class GameController {
             view.showError("Comando no reconocido. Escribe 'help' para ver la ayuda.");
             return;
         }
-        Position from = Position.parse(text.substring(0, 2)).orElseThrow();
-        Position to = Position.parse(text.substring(2, 4)).orElseThrow();
-        game.playMove(new Move(from, to));
+        Optional<Position> from = Position.parse(text.substring(0, 2));
+        Optional<Position> to = Position.parse(text.substring(2, 4));
+        if (from.isEmpty() || to.isEmpty()) {
+            view.showError("Comando no reconocido. Escribe 'help' para ver la ayuda.");
+            return;
+        }
+        if (game.getPhase() != Game.Phase.PLAYING) {
+            view.showError(game.getPhase() == Game.Phase.AWAITING_ESTIMATE
+                    ? "Primero estima los movimientos: est N"
+                    : "La ronda ha terminado. Escribe 'new'.");
+            return;
+        }
+        game.playMove(new Move(from.get(), to.get()));
     }
 }
