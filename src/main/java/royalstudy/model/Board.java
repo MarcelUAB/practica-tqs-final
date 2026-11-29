@@ -43,7 +43,10 @@ public final class Board {
 
     /** Tablero nuevo tras aplicar el movimiento (sin validarlo; captura si hay pieza). */
     public Board apply(Move move) {
-        return withPiece(move.to(), pieceAt(move.from())); // v1: no vacía el origen
+        PieceType[] copy = cells.clone();
+        copy[move.to().index()] = copy[move.from().index()];
+        copy[move.from().index()] = null;
+        return new Board(copy);
     }
 
     /** Número de piezas en el tablero. */
