@@ -11,7 +11,7 @@ public record Position(int row, int col) {
     }
 
     public Position offset(int dRow, int dCol){
-        return null;
+        return new Position(row + dRow, col); //v1: solo mueve la fila
     }
 
     public int index() {
