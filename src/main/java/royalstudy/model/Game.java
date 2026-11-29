@@ -88,7 +88,9 @@ public final class Game {
     }
 
     public boolean resetAttempt() {
-        return false; // esqueleto
+        moves.clear();
+        current = challenge.board();
+        return true;
     }
 
     public boolean giveUp() {
