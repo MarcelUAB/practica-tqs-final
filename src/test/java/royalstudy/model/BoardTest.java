@@ -1,5 +1,5 @@
 package royalstudy.model;
-
+import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -129,5 +129,14 @@ class BoardTest {
             board = board.withPiece(Position.fromIndex(i++), type);
         }
         assertEquals(PieceType.values().length, board.pieceCount());
+    }
+
+    // ---------- find (v1) ----------
+
+    /** Caja negra, partición equivalente: la pieza está en el tablero. */
+    @Test
+    void findPlacedPieceReturnsItsSquare() {
+        Board board = Board.empty().withPiece(B2, PieceType.KING);
+        assertEquals(Optional.of(B2), board.find(PieceType.KING));
     }
 }
