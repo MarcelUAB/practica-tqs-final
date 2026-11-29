@@ -28,4 +28,10 @@ class PieceOnSquareGoalTest {
         Board board = Board.empty().withPiece(new Position(2, 1), PieceType.KNIGHT);
         assertFalse(goal.isSatisfied(board));
     }
+
+    // describe: caballo a c3.
+    @Test
+    void describeKnight() {
+        assertEquals("Coloca la pieza Caballo (N) en la casilla c3", goal.describe());
+    }
 }
