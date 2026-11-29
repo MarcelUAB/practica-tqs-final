@@ -277,4 +277,12 @@ class GameControllerTest {
         run(command);
         verify(view).showOutcome(game);
     }
+
+    // Caso de error.
+    @Test
+    void giveUpWithoutRound() {
+        run("giveup");
+        verify(view).showError("No hay ronda en curso.");
+        verify(view, never()).showOutcome(game);
+    }
 }
