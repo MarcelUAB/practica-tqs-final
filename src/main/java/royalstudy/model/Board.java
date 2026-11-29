@@ -29,7 +29,9 @@ public final class Board {
 
     /** Tablero nuevo con la pieza colocada en la casilla. */
     public Board withPiece(Position p, PieceType type) {
-        return null; // esqueleto
+        PieceType[] copy = new PieceType[Position.SIZE * Position.SIZE];
+        copy[p.index()] = type;
+        return new Board(copy); // v1: no conserva las demás piezas
     }
 
     /** Tablero nuevo tras aplicar el movimiento (sin validarlo; captura si hay pieza). */
