@@ -273,4 +273,16 @@ class GameTest {
         Game game = playingGame(twoMovesChallenge(), 3);
         assertThrows(AssertionError.class, () -> game.playMove(null));
     }
+
+    // ---------- Resultado de la ronda (versión 1) ----------
+
+    /** Caja negra, partición equivalente: resuelto con la estimación óptima es PERFECT. */
+    @Test
+    void solvingWithOptimalEstimateIsPerfect() {
+        Game game = playingGame(oneMoveChallenge(), 1);
+        game.playMove(new Move(A1, A3));
+        assertEquals(Game.Outcome.PERFECT, game.getLastOutcome());
+        assertEquals(1, game.getScore());
+        assertEquals(1, game.getRounds());
+    }
 }
