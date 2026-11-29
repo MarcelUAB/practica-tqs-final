@@ -118,4 +118,13 @@ class PositionTest {
     void indexLastSquareIsEight() {
         assertEquals(8, new Position(2, 2).index());
     }
+
+    // ---------- fromIndex (versión 1: primera fila) ----------
+
+    /** Caja negra, partición equivalente + valor límite: primera fila. */
+    @Test
+    void fromIndexFirstRowEqualsColumn() {
+        assertEquals(new Position(0, 0), Position.fromIndex(0));
+        assertEquals(new Position(0, 2), Position.fromIndex(2));
+    }
 }
