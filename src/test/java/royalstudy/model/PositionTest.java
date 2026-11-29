@@ -127,4 +127,27 @@ class PositionTest {
         assertEquals(new Position(0, 0), Position.fromIndex(0));
         assertEquals(new Position(0, 2), Position.fromIndex(2));
     }
+
+    // ---------- fromIndex (versión 2: resto de filas) ----------
+
+    /** Caja negra, partición equivalente: índices de las filas 1 y 2. */
+    @Test
+    void fromIndexLaterRowsWrap() {
+        assertEquals(new Position(1, 0), Position.fromIndex(3));
+        assertEquals(new Position(1, 1), Position.fromIndex(4));
+    }
+
+    /** Caja negra, valor límite: último índice válido. */
+    @Test
+    void fromIndexLastIndexIsLastSquare() {
+        assertEquals(new Position(2, 2), Position.fromIndex(8));
+    }
+
+    /** Consistencia: fromIndex es la inversa de index en las 9 casillas. */
+    @Test
+    void fromIndexIsInverseOfIndex() {
+        for (int i = 0; i < Position.SIZE * Position.SIZE; i++) {
+            assertEquals(i, Position.fromIndex(i).index());
+        }
+    }
 }
