@@ -106,6 +106,14 @@ public final class GameController {
                     : "La ronda ha terminado. Escribe 'new'.");
             return;
         }
-        game.playMove(new Move(from.get(), to.get()));
+        Game.MoveResult result = game.playMove(new Move(from.get(), to.get()));
+        switch (result) {
+            case ILLEGAL -> view.showError("Movimiento ilegal.");
+            case OK -> view.render(game);
+            case GOAL_REACHED, OUT_OF_MOVES -> {
+                view.render(game);
+                view.showOutcome(game);
+            }
+        }
     }
 }
