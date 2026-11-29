@@ -7,4 +7,9 @@ public record PieceCountGoal(int remaining) implements Goal {
     public boolean isSatisfied(Board board) {
         return board.pieceCount() == remaining;
     }
+
+    @Override
+    public String describe() {
+        return "Deja exactamente " + remaining + " pieza en el tablero (captura las demás)";
+    }
 }
