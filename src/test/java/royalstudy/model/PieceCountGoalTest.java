@@ -37,4 +37,11 @@ class PieceCountGoalTest {
         assertEquals("Deja exactamente 1 pieza en el tablero (captura las demás)",
                 new PieceCountGoal(1).describe());
     }
+
+    // describe: partición plural (N > 1), límite en 2.
+    @Test
+    void describePlural() {
+        assertEquals("Deja exactamente 2 piezas en el tablero (captura las demás)",
+                new PieceCountGoal(2).describe());
+    }
 }
