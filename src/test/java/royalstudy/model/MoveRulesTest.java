@@ -101,4 +101,12 @@ class MoveRulesTest {
         assertTrue(MoveRules.isLegal(board, new Move(A1, new Position(2, 0))));
         assertFalse(MoveRules.isLegal(board, new Move(B2, A1)));
     }
+
+    // Partición no válida: hay pieza pero no puede llegar; ni quedarse donde está.
+    @Test
+    void isLegalRejectsUnreachableTarget() {
+        Board board = with(PieceType.ROOK, A1);
+        assertFalse(MoveRules.isLegal(board, new Move(A1, B2)));
+        assertFalse(MoveRules.isLegal(board, new Move(A1, A1)));
+    }
 }
