@@ -1,5 +1,6 @@
 package royalstudy.controller;
 
+import java.util.Locale;
 import royalstudy.model.Difficulty;
 import royalstudy.model.Game;
 import royalstudy.view.GameView;
@@ -21,6 +22,29 @@ public final class GameController {
         view.showHelp();
         game.startNewChallenge(difficulty);
         view.render(game);
+        boolean running = true;
+        while (running) {
+            String line = view.readInput("> ");
+            if (line == null) {
+                break;
+            }
+            running = handle(line);
+        }
         view.showGoodbye();
+    }
+
+    /** @return false si hay que salir del bucle principal. */
+    private boolean handle(String line) {
+        if (line.isBlank()) {
+            return true;
+        }
+        String[] parts = line.trim().toLowerCase(Locale.ROOT).split("\\s+");
+        switch (parts[0]) {
+            case "quit", "q", "salir" -> {
+                return false;
+            }
+            default -> view.showError("Comando no reconocido. Escribe 'help' para ver la ayuda.");
+        }
+        return true;
     }
 }
