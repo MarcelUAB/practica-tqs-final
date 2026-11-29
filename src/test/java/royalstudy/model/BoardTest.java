@@ -108,4 +108,26 @@ class BoardTest {
     void pieceCountEmptyBoardIsZero() {
         assertEquals(0, Board.empty().pieceCount());
     }
+
+    // ---------- pieceCount (versión 2: tableros con piezas) ----------
+
+    /** Caja negra, partición equivalente: 1 pieza (límite inferior) y 3 piezas (medio). */
+    @Test
+    void pieceCountCountsPlacedPieces() {
+        Board one = Board.empty().withPiece(A1, PieceType.KING);
+        assertEquals(1, one.pieceCount());
+        Board three = one.withPiece(B2, PieceType.QUEEN).withPiece(C3, PieceType.ROOK);
+        assertEquals(3, three.pieceCount());
+    }
+
+    /** Caja negra, valor límite superior: todos los tipos de pieza (5) en el tablero. */
+    @Test
+    void pieceCountAllPieceTypesIsFive() {
+        Board board = Board.empty();
+        int i = 0;
+        for (PieceType type : PieceType.values()) {
+            board = board.withPiece(Position.fromIndex(i++), type);
+        }
+        assertEquals(PieceType.values().length, board.pieceCount());
+    }
 }
