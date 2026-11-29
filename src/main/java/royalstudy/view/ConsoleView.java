@@ -14,7 +14,7 @@ import royalstudy.model.PieceType;
 import royalstudy.model.Position;
 
 /** Vista de consola. Solo lee del modelo y escribe por pantalla; no contiene lógica de juego. */
-public final class ConsoleView implements royalstudy.model.view.GameView {
+public final class ConsoleView implements GameView {
 
     private final PrintStream out;
     private final Scanner in;
