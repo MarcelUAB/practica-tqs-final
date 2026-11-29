@@ -10,6 +10,7 @@ public record PieceCountGoal(int remaining) implements Goal {
 
     @Override
     public String describe() {
-        return "Deja exactamente " + remaining + " pieza en el tablero (captura las demás)";
+        return "Deja exactamente " + remaining + (remaining == 1 ? " pieza" : " piezas")
+                + " en el tablero (captura las demás)";
     }
 }
