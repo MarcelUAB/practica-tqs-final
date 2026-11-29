@@ -49,6 +49,7 @@ public final class GameController {
             case "help", "h", "ayuda" -> view.showHelp();
             case "new", "n", "nuevo" -> newChallenge(parts);
             case "est", "e" -> declareEstimate(parts);
+            case "undo", "u" -> undo();
             default -> tryMove(parts);
         }
         return true;
@@ -114,6 +115,14 @@ public final class GameController {
                 view.render(game);
                 view.showOutcome(game);
             }
+        }
+    }
+
+    private void undo() {
+        if (game.undo()) {
+            view.render(game);
+        } else {
+            view.showError("No hay nada que deshacer.");
         }
     }
 }
