@@ -21,4 +21,13 @@ class PieceCountGoalTest {
         assertTrue(new PieceCountGoal(1).isSatisfied(boardWith(1)));
         assertFalse(new PieceCountGoal(1).isSatisfied(boardWith(2)));
     }
+
+    // isSatisfied: valores límite alrededor de N=2 (N-1, N, N+1).
+    @Test
+    void boundariesAroundTarget() {
+        PieceCountGoal goal = new PieceCountGoal(2);
+        assertFalse(goal.isSatisfied(boardWith(1)));
+        assertTrue(goal.isSatisfied(boardWith(2)));
+        assertFalse(goal.isSatisfied(boardWith(3)));
+    }
 }
