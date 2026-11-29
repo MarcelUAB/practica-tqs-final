@@ -29,9 +29,15 @@ public final class Board {
 
     /** Tablero nuevo con la pieza colocada en la casilla. */
     public Board withPiece(Position p, PieceType type) {
+        // Precondiciones
+        assert p.isInside() : "casilla fuera del tablero: " + p;
+        assert type != null : "tipo de pieza nulo";
         PieceType[] copy = cells.clone();
         copy[p.index()] = type;
-        return new Board(copy);
+        Board result = new Board(copy);
+        // Postcondición: la pieza queda en la casilla
+        assert result.pieceAt(p) == type;
+        return result;
     }
 
     /** Tablero nuevo tras aplicar el movimiento (sin validarlo; captura si hay pieza). */
