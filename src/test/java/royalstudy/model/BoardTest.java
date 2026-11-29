@@ -1,4 +1,5 @@
 package royalstudy.model;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -182,5 +183,23 @@ class BoardTest {
     void piecesWithOnePieceHasOneEntry() {
         Board board = Board.empty().withPiece(B2, PieceType.KING);
         assertEquals(Map.of(B2, PieceType.KING), board.pieces());
+    }
+
+    // ---------- pieces (versión 2: vacío y orden) ----------
+
+    /** Caja negra, valor límite: un tablero vacío no tiene piezas. */
+    @Test
+    void piecesOnEmptyBoardIsEmpty() {
+        assertTrue(Board.empty().pieces().isEmpty());
+    }
+
+    /** Caja negra, partición equivalente: varias piezas, listadas en orden de casilla. */
+    @Test
+    void piecesAreListedInSquareOrder() {
+        Board board = Board.empty()
+                .withPiece(C3, PieceType.QUEEN)
+                .withPiece(A1, PieceType.ROOK);
+        assertEquals(List.of(A1, C3), List.copyOf(board.pieces().keySet()));
+        assertEquals(2, board.pieces().size());
     }
 }
