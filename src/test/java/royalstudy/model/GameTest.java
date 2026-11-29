@@ -319,4 +319,17 @@ class GameTest {
         assertEquals(2, game.getRounds());
         assertEquals(1, game.getScore());
     }
+
+    // ---------- undo (versión 1: deshacer la única jugada) ----------
+
+    /** Loop testing, 0 iteraciones: al deshacer la única jugada vuelve al tablero inicial. */
+    @Test
+    void undoOnlyMoveRestoresInitialBoard() {
+        Challenge challenge = twoMovesChallenge();
+        Game game = playingGame(challenge, 5);
+        game.playMove(new Move(A1, A2));
+        assertTrue(game.undo());
+        assertEquals(challenge.board(), game.getCurrentBoard());
+        assertTrue(game.getMovesPlayed().isEmpty());
+    }
 }
