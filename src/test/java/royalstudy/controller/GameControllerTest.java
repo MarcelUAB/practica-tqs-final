@@ -101,4 +101,13 @@ class GameControllerTest {
         verify(view).showError(anyString());
         verify(game).startNewChallenge(Difficulty.EASY);
     }
+
+    // Partición válida.
+    @Test
+    void validEstimate() {
+        phase(Game.Phase.AWAITING_ESTIMATE);
+        run("est 3");
+        verify(game).declareEstimate(3);
+        verify(view, times(2)).render(game);
+    }
 }
