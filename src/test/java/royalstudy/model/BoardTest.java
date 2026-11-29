@@ -212,4 +212,33 @@ class BoardTest {
         Board after = board.apply(new Move(A1, A3));
         assertEquals(PieceType.ROOK, after.pieceAt(A3));
     }
+
+    // ---------- apply (versión 2: origen vacío, captura e inmutabilidad) ----------
+
+    /** Caja negra, partición equivalente: la casilla de origen queda vacía. */
+    @Test
+    void applyLeavesOriginSquareEmpty() {
+        Board after = Board.empty().withPiece(A1, PieceType.ROOK).apply(new Move(A1, A3));
+        assertTrue(after.isEmpty(A1));
+        assertEquals(1, after.pieceCount());
+    }
+
+    /** Caja negra, partición equivalente: mover a una casilla ocupada captura la pieza. */
+    @Test
+    void applyCaptureRemovesCapturedPiece() {
+        Board board = Board.empty()
+                .withPiece(A1, PieceType.ROOK)
+                .withPiece(A3, PieceType.QUEEN);
+        Board after = board.apply(new Move(A1, A3));
+        assertEquals(1, after.pieceCount());
+        assertEquals(PieceType.ROOK, after.pieceAt(A3));
+    }
+
+    /** Inmutabilidad: el tablero original no cambia al aplicar un movimiento. */
+    @Test
+    void applyDoesNotModifyOriginalBoard() {
+        Board board = Board.empty().withPiece(A1, PieceType.ROOK);
+        board.apply(new Move(A1, A3));
+        assertEquals(PieceType.ROOK, board.pieceAt(A1));
+    }
 }
