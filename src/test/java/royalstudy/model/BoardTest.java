@@ -83,4 +83,21 @@ class BoardTest {
                 .withPiece(B2, PieceType.QUEEN);
         assertEquals(PieceType.QUEEN, board.pieceAt(B2));
     }
+
+    // ---------- withPiece (versión 3: contrato) ----------
+
+    /** Contrato, precondición: no se puede colocar una pieza fuera del tablero. */
+    @Test
+    void withPieceOutsideBoardViolatesPrecondition() {
+        Board board = Board.empty();
+        assertThrows(AssertionError.class,
+                () -> board.withPiece(new Position(3, 3), PieceType.KING));
+    }
+
+    /** Contrato, precondición: el tipo de pieza no puede ser nulo. */
+    @Test
+    void withPieceNullTypeViolatesPrecondition() {
+        Board board = Board.empty();
+        assertThrows(AssertionError.class, () -> board.withPiece(A1, null));
+    }
 }
