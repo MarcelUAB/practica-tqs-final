@@ -5,7 +5,7 @@ public record PieceOnSquareGoal(PieceType type, Position target) implements Goal
 
     @Override
     public boolean isSatisfied(Board board) {
-        return board.pieceAt(target) != null;
+        return board.pieceAt(target) == type;
     }
 
     @Override
