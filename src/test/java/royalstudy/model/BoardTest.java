@@ -139,4 +139,29 @@ class BoardTest {
         Board board = Board.empty().withPiece(B2, PieceType.KING);
         assertEquals(Optional.of(B2), board.find(PieceType.KING));
     }
+
+    // ---------- find (versión 2: otras casillas y ausencia) ----------
+
+    /** Caja negra, partición equivalente: la pieza está en otras casillas (esquinas). */
+    @Test
+    void findPieceInOtherSquares() {
+        Board board = Board.empty()
+                .withPiece(C1, PieceType.ROOK)
+                .withPiece(A3, PieceType.BISHOP);
+        assertEquals(Optional.of(C1), board.find(PieceType.ROOK));
+        assertEquals(Optional.of(A3), board.find(PieceType.BISHOP));
+    }
+
+    /** Caja negra, partición equivalente: la pieza no está en el tablero. */
+    @Test
+    void findAbsentPieceReturnsEmpty() {
+        Board board = Board.empty().withPiece(B2, PieceType.KING);
+        assertTrue(board.find(PieceType.QUEEN).isEmpty());
+    }
+
+    /** Caja negra, valor límite: tablero vacío. */
+    @Test
+    void findOnEmptyBoardReturnsEmpty() {
+        assertTrue(Board.empty().find(PieceType.KING).isEmpty());
+    }
 }
