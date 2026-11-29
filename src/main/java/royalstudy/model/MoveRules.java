@@ -41,11 +41,15 @@ public final class MoveRules {
         }
     }
 
+    /** Piezas deslizantes: avanzan hasta el borde o hasta capturar. */
     private static void addSlides(Board board, Position from, int[][] dirs, List<Move> out) {
         for (int[] d : dirs) {
             Position to = from.offset(d[0], d[1]);
             while (to.isInside()) {
                 out.add(new Move(from, to));
+                if (!board.isEmpty(to)) {
+                    break;
+                }
                 to = to.offset(d[0], d[1]);
             }
         }
