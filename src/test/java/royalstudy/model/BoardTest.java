@@ -100,4 +100,12 @@ class BoardTest {
         Board board = Board.empty();
         assertThrows(AssertionError.class, () -> board.withPiece(A1, null));
     }
+
+    // ---------- pieceCount (versión 1: tablero vacío) ----------
+
+    /** Caja negra, valor límite inferior: un tablero vacío tiene 0 piezas. */
+    @Test
+    void pieceCountEmptyBoardIsZero() {
+        assertEquals(0, Board.empty().pieceCount());
+    }
 }
