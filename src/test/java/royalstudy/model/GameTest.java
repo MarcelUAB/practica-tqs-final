@@ -135,4 +135,43 @@ class GameTest {
     void declareEstimateSetsMovesLeft() {
         assertEquals(4, playingGame(oneMoveChallenge(), 4).getMovesLeft());
     }
+
+    // ---------- declareEstimate (versión 2: límites y estados inválidos) ----------
+
+    /** Caja negra, valor límite: la estimación mínima válida es 1. */
+    @Test
+    void declareEstimateOneIsValid() {
+        assertEquals(1, playingGame(oneMoveChallenge(), 1).getEstimate());
+    }
+
+    /** Caja negra, valor frontera: 0 se rechaza y la fase no cambia. */
+    @Test
+    void declareEstimateZeroIsRejected() {
+        Game game = gameWith(oneMoveChallenge());
+        game.startNewChallenge(Difficulty.EASY);
+        assertThrows(IllegalArgumentException.class, () -> game.declareEstimate(0));
+        assertEquals(Game.Phase.AWAITING_ESTIMATE, game.getPhase());
+    }
+
+    /** Caja negra, partición equivalente: una estimación negativa se rechaza. */
+    @Test
+    void declareEstimateNegativeIsRejected() {
+        Game game = gameWith(oneMoveChallenge());
+        game.startNewChallenge(Difficulty.EASY);
+        assertThrows(IllegalArgumentException.class, () -> game.declareEstimate(-5));
+    }
+
+    /** Caja negra, partición equivalente: no se puede estimar dos veces el mismo reto. */
+    @Test
+    void declareEstimateTwiceIsRejected() {
+        Game game = playingGame(oneMoveChallenge(), 2);
+        assertThrows(IllegalStateException.class, () -> game.declareEstimate(3));
+    }
+
+    /** Caja negra, partición equivalente: no se puede estimar sin un reto iniciado. */
+    @Test
+    void declareEstimateBeforeStartIsRejected() {
+        Game game = gameWith(oneMoveChallenge());
+        assertThrows(IllegalStateException.class, () -> game.declareEstimate(2));
+    }
 }
