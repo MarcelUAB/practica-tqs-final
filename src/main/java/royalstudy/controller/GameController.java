@@ -43,6 +43,7 @@ public final class GameController {
             case "quit", "q", "salir" -> {
                 return false;
             }
+            case "help", "h", "ayuda" -> view.showHelp();
             default -> view.showError("Comando no reconocido. Escribe 'help' para ver la ayuda.");
         }
         return true;
