@@ -15,7 +15,7 @@ public record Position(int row, int col) {
     }
 
     public int index() {
-        return col;
+        return row * SIZE + col;
     }
 
     public static Position fromIndex(int index) {
