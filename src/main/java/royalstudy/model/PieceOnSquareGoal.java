@@ -10,6 +10,6 @@ public record PieceOnSquareGoal(PieceType type, Position target) implements Goal
 
     @Override
     public String describe() {
-        return "Coloca la pieza Caballo (N) en la casilla c3";
+        return "Coloca la pieza " + type.displayName() + " (" + type.symbol() + ") en la casilla " + target;
     }
 }
