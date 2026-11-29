@@ -54,4 +54,33 @@ class BoardTest {
         assertEquals(PieceType.KING, board.pieceAt(B2));
         assertFalse(board.isEmpty(B2));
     }
+
+    // ---------- withPiece (versión 2: conservar piezas e inmutabilidad) ----------
+
+    /** Caja negra, partición equivalente: una segunda pieza conserva la primera. */
+    @Test
+    void withPieceKeepsOtherPieces() {
+        Board board = Board.empty()
+                .withPiece(A1, PieceType.ROOK)
+                .withPiece(C3, PieceType.QUEEN);
+        assertEquals(PieceType.ROOK, board.pieceAt(A1));
+        assertEquals(PieceType.QUEEN, board.pieceAt(C3));
+    }
+
+    /** Inmutabilidad: el tablero original no se modifica. */
+    @Test
+    void withPieceDoesNotModifyOriginalBoard() {
+        Board original = Board.empty();
+        original.withPiece(A1, PieceType.ROOK);
+        assertTrue(original.isEmpty(A1));
+    }
+
+    /** Caja negra, partición equivalente: colocar sobre una casilla ocupada la sustituye. */
+    @Test
+    void withPieceReplacesPieceOnOccupiedSquare() {
+        Board board = Board.empty()
+                .withPiece(B2, PieceType.KING)
+                .withPiece(B2, PieceType.QUEEN);
+        assertEquals(PieceType.QUEEN, board.pieceAt(B2));
+    }
 }
