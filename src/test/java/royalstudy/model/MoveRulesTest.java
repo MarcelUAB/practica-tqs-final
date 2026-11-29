@@ -43,4 +43,11 @@ class MoveRulesTest {
     void kingInCornerStaysInside() {
         assertEquals(Set.of("a2", "b1", "b2"), targets(with(PieceType.KING, A1), A1));
     }
+
+    // Caballo: desde la esquina dos saltos; desde el centro ninguno (límite 0).
+    @Test
+    void knightJumps() {
+        assertEquals(Set.of("b3", "c2"), targets(with(PieceType.KNIGHT, A1), A1));
+        assertEquals(Set.of(), targets(with(PieceType.KNIGHT, B2), B2));
+    }
 }
