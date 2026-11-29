@@ -81,6 +81,9 @@ public final class Game {
         }
         moves.remove(moves.size() - 1);
         current = challenge.board();
+        for (Move m : moves) {
+            current = current.apply(m);
+        }
         return true;
     }
 
