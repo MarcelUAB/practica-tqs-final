@@ -4,6 +4,6 @@ package royalstudy.model;
 public record Move(Position from, Position to) {
     @Override
     public String toString() {
-        return ""; // esqueleto
+        return from + "-" + to;
     }
 }
