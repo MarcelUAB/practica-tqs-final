@@ -153,4 +153,27 @@ class GameControllerTest {
         run(command);
         verify(game).playMove(new Move(new Position(0, 0), new Position(1, 2)));
     }
+
+    // Particiones no válidas: longitud, casilla de origen y de destino fuera.
+    @ParameterizedTest
+    @ValueSource(strings = {"hola mundo", "d1 a1", "a1 a4"})
+    void invalidMoveText(String command) {
+        phase(Game.Phase.PLAYING);
+        run(command);
+        verify(view).showError("Comando no reconocido. Escribe 'help' para ver la ayuda.");
+        verify(game, never()).playMove(any());
+    }
+
+    // Condition coverage de la fase: antes de estimar y con la ronda terminada.
+    @ParameterizedTest
+    @CsvSource({
+        "AWAITING_ESTIMATE, Primero estima los movimientos: est N",
+        "FINISHED, La ronda ha terminado. Escribe 'new'."
+    })
+    void moveInWrongPhase(Game.Phase current, String error) {
+        phase(current);
+        run("a1 a2");
+        verify(view).showError(error);
+        verify(game, never()).playMove(any());
+    }
 }
