@@ -65,4 +65,10 @@ class MoveRulesTest {
         assertEquals(king, targets(with(PieceType.KING, from), from).size());
         assertEquals(knight, targets(with(PieceType.KNIGHT, from), from).size());
     }
+
+    // Loop testing del bucle anidado: el interior da el máximo de vueltas (2).
+    @Test
+    void rookSlidesOnEmptyBoard() {
+        assertEquals(Set.of("a2", "a3", "b1", "c1"), targets(with(PieceType.ROOK, A1), A1));
+    }
 }
