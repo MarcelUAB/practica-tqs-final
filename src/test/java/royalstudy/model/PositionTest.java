@@ -1,4 +1,5 @@
 package royalstudy.model;
+import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.Test;
@@ -164,5 +165,14 @@ class PositionTest {
     @Test
     void fromIndexNineViolatesPrecondition() {
         assertThrows(AssertionError.class, () -> Position.fromIndex(9));
+    }
+
+    // ---------- parse (versión 1: texto válido en minúscula) ----------
+
+    /** Caja negra, partición equivalente + límites: casillas válidas a1 y c3. */
+    @Test
+    void parseValidLowercaseText() {
+        assertEquals(Optional.of(new Position(0, 0)), Position.parse("a1"));
+        assertEquals(Optional.of(new Position(2, 2)), Position.parse("c3"));
     }
 }
