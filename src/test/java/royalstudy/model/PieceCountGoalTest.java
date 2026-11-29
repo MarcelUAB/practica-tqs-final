@@ -30,4 +30,11 @@ class PieceCountGoalTest {
         assertTrue(goal.isSatisfied(boardWith(2)));
         assertFalse(goal.isSatisfied(boardWith(3)));
     }
+
+    // describe: partición singular (N = 1).
+    @Test
+    void describeSingular() {
+        assertEquals("Deja exactamente 1 pieza en el tablero (captura las demás)",
+                new PieceCountGoal(1).describe());
+    }
 }
