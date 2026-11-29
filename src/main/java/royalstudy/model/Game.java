@@ -6,6 +6,11 @@ import java.util.Optional;
 /** Estado y reglas de una partida en solitario. */
 public final class Game {
 
+    private final ChallengeSource source;
+    private final Solver solver;
+    private Challenge challenge;
+    private Phase phase = Phase.FINISHED;
+
     public enum Phase { AWAITING_ESTIMATE, PLAYING, FINISHED }
 
     public enum MoveResult { ILLEGAL, OK, GOAL_REACHED, OUT_OF_MOVES }
@@ -13,9 +18,13 @@ public final class Game {
     public enum Outcome { PERFECT, SOLVED_NOT_OPTIMAL, FAILED }
 
     public Game(ChallengeSource source, Solver solver) {
+        this.source = source;
+        this.solver = solver;
     }
 
     public void startNewChallenge(Difficulty difficulty) {
+        challenge = source.generate(difficulty);
+        phase = Phase.AWAITING_ESTIMATE;
     }
 
     public void declareEstimate(int movesEstimate) {
@@ -42,7 +51,7 @@ public final class Game {
     }
 
     public Challenge getChallenge() {
-        return null; // esqueleto
+        return challenge;
     }
 
     public Board getCurrentBoard() {
@@ -62,7 +71,7 @@ public final class Game {
     }
 
     public Phase getPhase() {
-        return null; // esqueleto
+        return phase;
     }
 
     public int getScore() {
