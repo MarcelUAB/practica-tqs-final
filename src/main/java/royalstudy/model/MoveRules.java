@@ -13,6 +13,7 @@ public final class MoveRules {
         {-2, -1}, {-2, 1}, {-1, -2}, {-1, 2}, {1, -2}, {1, 2}, {2, -1}, {2, 1}
     };
     private static final int[][] ROOK_DIRS = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+    private static final int[][] BISHOP_DIRS = {{-1, -1}, {-1, 1}, {1, -1}, {1, 1}};
 
     private MoveRules() {
     }
@@ -27,6 +28,8 @@ public final class MoveRules {
             addSteps(from, KNIGHT_JUMPS, moves);
         } else if (type == PieceType.ROOK) {
             addSlides(board, from, ROOK_DIRS, moves);
+        } else if (type == PieceType.BISHOP) {
+            addSlides(board, from, BISHOP_DIRS, moves);
         }
         return moves;
     }
