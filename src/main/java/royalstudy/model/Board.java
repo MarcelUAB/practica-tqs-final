@@ -43,10 +43,19 @@ public final class Board {
 
     /** Tablero nuevo tras aplicar el movimiento (sin validarlo; captura si hay pieza). */
     public Board apply(Move move) {
+        //Precondiciones
+        assert move.from().isInside() && move.to().isInside() : "movimiento fuera del tablero";
+        assert !move.from().equals(move.to()) : "origen y destino iguales";
+        assert !isEmpty(move.from()) : "no hay pieza en el origen";
+
         PieceType[] copy = cells.clone();
         copy[move.to().index()] = copy[move.from().index()];
         copy[move.from().index()] = null;
-        return new Board(copy);
+        Board result = new Board(copy);
+
+        assert result.isEmpty(move.from()) : "el origen debe quedar vacio";
+        assert result.pieceAt(move.to()) == pieceAt(move.from()) : "pieza no movida";
+        return result;
     }
 
     /** Número de piezas en el tablero. */
