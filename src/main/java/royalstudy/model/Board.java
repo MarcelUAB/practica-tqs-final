@@ -69,6 +69,6 @@ public final class Board {
 
     /** Piezas presentes, en orden de casilla. */
     public Map<Position, PieceType> pieces() {
-        return Map.of(); // esqueleto
+        return Map.of(new Position(1, 1), PieceType.KING); // v1: caso fijo
     }
 }
