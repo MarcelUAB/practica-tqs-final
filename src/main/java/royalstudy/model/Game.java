@@ -76,9 +76,12 @@ public final class Game {
         }
     }
     public boolean undo() {
+        if(phase != Phase.PLAYING || moves.isEmpty()) {
+            return false;
+        }
         moves.remove(moves.size() - 1);
         current = challenge.board();
-        return true; // v1: solo cubre deshacer la única jugada
+        return true;
     }
 
     public boolean resetAttempt() {
