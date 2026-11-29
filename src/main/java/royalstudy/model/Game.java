@@ -88,6 +88,9 @@ public final class Game {
     }
 
     public boolean resetAttempt() {
+        if(phase != Phase.PLAYING) {
+            return false;
+        }
         moves.clear();
         current = challenge.board();
         return true;
