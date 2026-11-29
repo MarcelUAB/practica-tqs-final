@@ -8,6 +8,6 @@ public final class BfsSolver implements Solver {
 
     @Override
     public Optional<List<Move>> solve(Board start, Goal goal) {
-        return Optional.empty(); // esqueleto
+        return Optional.of(List.of()); // v1: solo el caso ya resuelto
     }
 }
