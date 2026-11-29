@@ -174,4 +174,35 @@ class GameTest {
         Game game = gameWith(oneMoveChallenge());
         assertThrows(IllegalStateException.class, () -> game.declareEstimate(2));
     }
+
+    // ---------- playMove (versión 1: jugada normal) ----------
+
+    /** Path coverage, camino 4: jugada legal que no termina la ronda devuelve OK. */
+    @Test
+    void playMoveLegalNotFinishingReturnsOk() {
+        Game game = playingGame(twoMovesChallenge(), 3);
+        assertEquals(Game.MoveResult.OK, game.playMove(new Move(A1, C1)));
+    }
+
+    /** Caja negra: la jugada se aplica al tablero y queda registrada. */
+    @Test
+    void playMoveAppliesMoveAndRecordsIt() {
+        Game game = playingGame(twoMovesChallenge(), 3);
+        Move move = new Move(A1, C1);
+        game.playMove(move);
+        assertEquals(PieceType.ROOK, game.getCurrentBoard().pieceAt(C1));
+        assertTrue(game.getCurrentBoard().isEmpty(A1));
+        assertEquals(List.of(move), game.getMovesPlayed());
+        assertEquals(2, game.getMovesLeft());
+    }
+
+    /** Caja negra: un reto nuevo descarta las jugadas de la partida anterior. */
+    @Test
+    void startNewChallengeDiscardsMovesOfPreviousRound() {
+        Game game = playingGame(twoMovesChallenge(), 3);
+        game.playMove(new Move(A1, C1));
+        game.startNewChallenge(Difficulty.EASY);
+        assertTrue(game.getMovesPlayed().isEmpty());
+        assertEquals(0, game.getEstimate());
+    }
 }
