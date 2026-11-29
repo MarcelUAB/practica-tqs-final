@@ -438,4 +438,30 @@ class GameTest {
         assertEquals(1, game.getRounds());
         assertEquals(0, game.getScore());
     }
+
+    // ---------- giveUp (versión 2: fases límite) ----------
+
+    /** Caja negra, partición equivalente: con la ronda terminada no se puede rendir. */
+    @Test
+    void giveUpWhenFinishedReturnsFalse() {
+        Game game = playingGame(oneMoveChallenge(), 2);
+        game.giveUp();
+        assertFalse(game.giveUp());
+        assertEquals(1, game.getRounds());
+    }
+
+    /** Caja negra, partición equivalente: antes de estimar también se puede rendir. */
+    @Test
+    void giveUpBeforeEstimateIsAllowed() {
+        Game game = gameWith(oneMoveChallenge());
+        game.startNewChallenge(Difficulty.EASY);
+        assertTrue(game.giveUp());
+        assertEquals(Game.Outcome.FAILED, game.getLastOutcome());
+    }
+
+    /** Caja negra, valor límite: sin ningún reto iniciado no hay nada a lo que rendirse. */
+    @Test
+    void giveUpBeforeAnyChallengeReturnsFalse() {
+        assertFalse(gameWith(oneMoveChallenge()).giveUp());
+    }
 }
