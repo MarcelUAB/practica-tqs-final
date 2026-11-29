@@ -40,6 +40,8 @@ public final class Game {
     }
 
     public void declareEstimate(int movesEstimate) {
+        estimate = movesEstimate;
+        phase = Phase.PLAYING;
     }
 
     public MoveResult playMove(Move move) {
@@ -79,7 +81,7 @@ public final class Game {
     }
 
     public int getMovesLeft() {
-        return 0; // esqueleto
+        return estimate - moves.size();
     }
 
     public Phase getPhase() {
