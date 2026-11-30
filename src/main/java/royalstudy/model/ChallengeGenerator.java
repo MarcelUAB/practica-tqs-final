@@ -27,26 +27,8 @@ public final class ChallengeGenerator implements ChallengeSource {
         assert difficulty != null : "dificultad nula";
         Challenge closest = null;
         for (int attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-            List<PieceType> types = new ArrayList<>(List.of(PieceType.values()));
-            Collections.shuffle(types, random);
-            int count = MIN_PIECES + random.nextInt(types.size() - MIN_PIECES + 1);
-            List<Integer> squares = new ArrayList<>();
-            for (int i = 0; i < Position.SIZE * Position.SIZE; i++) {
-                squares.add(i);
-            }
-            Collections.shuffle(squares, random);
-            Board board = Board.empty();
-            for (int i = 0; i < count; i++) {
-                board = board.withPiece(Position.fromIndex(squares.get(i)), types.get(i));
-            }
-            Goal goal;
-            if (random.nextBoolean()) {
-                PieceType type = types.get(random.nextInt(count));
-                Position target = Position.fromIndex(random.nextInt(squares.size()));
-                goal = new PieceOnSquareGoal(type, target);
-            } else {
-                goal = new PieceCountGoal(1 + random.nextInt(count - 1));
-            }
+            Board board = randomBoard();
+            Goal goal = randomGoal(board);
             if (goal.isSatisfied(board)) {
                 continue;
             }
@@ -70,5 +52,31 @@ public final class ChallengeGenerator implements ChallengeSource {
 
     private static boolean isCloser(Difficulty difficulty, Challenge a, Challenge b) {
         return difficulty.distance(a.optimalMoves()) < difficulty.distance(b.optimalMoves());
+    }
+
+    private Board randomBoard() {
+        List<PieceType> types = new ArrayList<>(List.of(PieceType.values()));
+        Collections.shuffle(types, random);
+        int count = MIN_PIECES + random.nextInt(types.size() - MIN_PIECES + 1);
+        List<Integer> squares = new ArrayList<>();
+        for (int i = 0; i < Position.SIZE * Position.SIZE; i++) {
+            squares.add(i);
+        }
+        Collections.shuffle(squares, random);
+        Board board = Board.empty();
+        for (int i = 0; i < count; i++) {
+            board = board.withPiece(Position.fromIndex(squares.get(i)), types.get(i));
+        }
+        return board;
+    }
+
+    private Goal randomGoal(Board board) {
+        if (random.nextBoolean()) {
+            List<PieceType> present = new ArrayList<>(board.pieces().values());
+            PieceType type = present.get(random.nextInt(present.size()));
+            Position target = Position.fromIndex(random.nextInt(Position.SIZE * Position.SIZE));
+            return new PieceOnSquareGoal(type, target);
+        }
+        return new PieceCountGoal(1 + random.nextInt(board.pieceCount() - 1));
     }
 }
