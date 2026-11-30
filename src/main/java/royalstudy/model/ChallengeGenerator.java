@@ -22,6 +22,7 @@ public final class ChallengeGenerator implements ChallengeSource {
 
     @Override
     public Challenge generate(Difficulty difficulty) {
+        Challenge closest = null;
         for (int attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
             List<PieceType> types = new ArrayList<>(List.of(PieceType.values()));
             Collections.shuffle(types, random);
@@ -47,10 +48,24 @@ public final class ChallengeGenerator implements ChallengeSource {
                 continue;
             }
             Optional<List<Move>> solution = solver.solve(board, goal);
-            if (solution.isPresent() && difficulty.accepts(solution.get().size())) {
-                return new Challenge(board, goal, solution.get());
+            if (solution.isEmpty()) {
+                continue;
+            }
+            Challenge candidate = new Challenge(board, goal, solution.get());
+            if (difficulty.accepts(candidate.optimalMoves())) {
+                return candidate;
+            }
+            if (closest == null || isCloser(difficulty, candidate, closest)) {
+                closest = candidate;
             }
         }
-        throw new IllegalStateException("No se pudo generar ningún reto resoluble");
+        if (closest == null) {
+            throw new IllegalStateException("No se pudo generar ningún reto resoluble");
+        }
+        return closest;
+    }
+
+    private static boolean isCloser(Difficulty difficulty, Challenge a, Challenge b) {
+        return difficulty.distance(a.optimalMoves()) < difficulty.distance(b.optimalMoves());
     }
 }
