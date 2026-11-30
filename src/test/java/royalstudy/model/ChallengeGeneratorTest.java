@@ -1,5 +1,6 @@
 package royalstudy.model;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -32,5 +33,24 @@ class ChallengeGeneratorTest {
         assertTrue(challenge.board().pieceCount() >= 3);
         assertTrue(challenge.board().pieceCount() <= 5);
         assertFalse(challenge.goal().isSatisfied(challenge.board()));
+    }
+
+    @Test
+    void generateReturnsSolverSolutionWhenDifficultyAccepts() {
+        StubSolver solver = new StubSolver(Optional.of(moves(1)));
+        ChallengeGenerator generator = new ChallengeGenerator(new Random(42), solver);
+
+        Challenge challenge = generator.generate(Difficulty.EASY);
+
+        assertEquals(1, challenge.optimalMoves());
+        assertEquals(challenge.board(), solver.lastBoard());
+        assertEquals(challenge.goal(), solver.lastGoal());
+    }
+
+    @Test
+    void generateAcceptsMoveCountsOnDifficultyLimits() {
+        assertEquals(2, generatorWith(2).generate(Difficulty.EASY).optimalMoves());
+        assertEquals(3, generatorWith(3).generate(Difficulty.MEDIUM).optimalMoves());
+        assertEquals(4, generatorWith(4).generate(Difficulty.HARD).optimalMoves());
     }
 }
