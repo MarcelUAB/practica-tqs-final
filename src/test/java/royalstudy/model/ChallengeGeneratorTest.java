@@ -68,4 +68,17 @@ class ChallengeGeneratorTest {
         assertEquals(1, generatorWith(1).generate(Difficulty.HARD).optimalMoves());
         assertEquals(3, generatorWith(3).generate(Difficulty.EASY).optimalMoves());
     }
+
+    @Test
+    void generateRejectsNullDifficulty() {
+        assertThrows(AssertionError.class, () -> generatorWith(1).generate(null));
+    }
+
+    @Test
+    void constructorRejectsNullCollaborators() {
+        StubSolver solver = new StubSolver(Optional.empty());
+
+        assertThrows(AssertionError.class, () -> new ChallengeGenerator(null, solver));
+        assertThrows(AssertionError.class, () -> new ChallengeGenerator(new Random(), null));
+    }
 }
