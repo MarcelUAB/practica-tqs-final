@@ -3,6 +3,7 @@ package royalstudy.model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -52,5 +53,13 @@ class ChallengeGeneratorTest {
         assertEquals(2, generatorWith(2).generate(Difficulty.EASY).optimalMoves());
         assertEquals(3, generatorWith(3).generate(Difficulty.MEDIUM).optimalMoves());
         assertEquals(4, generatorWith(4).generate(Difficulty.HARD).optimalMoves());
+    }
+
+    @Test
+    void generateThrowsWhenNoChallengeIsSolvable() {
+        StubSolver solver = new StubSolver(Optional.empty());
+        ChallengeGenerator generator = new ChallengeGenerator(new Random(42), solver);
+
+        assertThrows(IllegalStateException.class, () -> generator.generate(Difficulty.EASY));
     }
 }
