@@ -51,6 +51,6 @@ public final class ChallengeGenerator implements ChallengeSource {
                 return new Challenge(board, goal, solution.get());
             }
         }
-        throw new UnsupportedOperationException("pendiente");
+        throw new IllegalStateException("No se pudo generar ningún reto resoluble");
     }
 }
