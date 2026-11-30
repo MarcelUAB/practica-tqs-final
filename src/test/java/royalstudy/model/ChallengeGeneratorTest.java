@@ -2,8 +2,8 @@ package royalstudy.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -80,5 +80,13 @@ class ChallengeGeneratorTest {
 
         assertThrows(AssertionError.class, () -> new ChallengeGenerator(null, solver));
         assertThrows(AssertionError.class, () -> new ChallengeGenerator(new Random(), null));
+    }
+
+    @Test
+    void defaultGeneratorProducesSolvableChallengeOfRequestedDifficulty() {
+        Challenge challenge = new ChallengeGenerator().generate(Difficulty.EASY);
+
+        assertTrue(Difficulty.EASY.accepts(challenge.optimalMoves()));
+        assertFalse(challenge.goal().isSatisfied(challenge.board()));
     }
 }
