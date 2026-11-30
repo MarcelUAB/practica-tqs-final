@@ -22,6 +22,10 @@ public final class ChallengeGenerator implements ChallengeSource {
         this.solver = solver;
     }
 
+    public ChallengeGenerator() {
+        this(new Random(), new BfsSolver());
+    }
+
     @Override
     public Challenge generate(Difficulty difficulty) {
         assert difficulty != null : "dificultad nula";
