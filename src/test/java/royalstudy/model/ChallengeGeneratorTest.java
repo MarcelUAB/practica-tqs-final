@@ -62,4 +62,10 @@ class ChallengeGeneratorTest {
 
         assertThrows(IllegalStateException.class, () -> generator.generate(Difficulty.EASY));
     }
+
+    @Test
+    void generateReturnsClosestChallengeWhenNoneMatchesDifficulty() {
+        assertEquals(1, generatorWith(1).generate(Difficulty.HARD).optimalMoves());
+        assertEquals(3, generatorWith(3).generate(Difficulty.EASY).optimalMoves());
+    }
 }
