@@ -16,12 +16,15 @@ public final class ChallengeGenerator implements ChallengeSource {
     private final Solver solver;
 
     public ChallengeGenerator(Random random, Solver solver) {
+        assert random != null : "random nulo";
+        assert solver != null : "solver nulo";
         this.random = random;
         this.solver = solver;
     }
 
     @Override
     public Challenge generate(Difficulty difficulty) {
+        assert difficulty != null : "dificultad nula";
         Challenge closest = null;
         for (int attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
             List<PieceType> types = new ArrayList<>(List.of(PieceType.values()));
